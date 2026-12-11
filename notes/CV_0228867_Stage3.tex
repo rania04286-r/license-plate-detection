@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\setlength{\parskip}{4pt}
+
+\title{\textbf{Individual Contribution Note}\\[6pt]
+       \large Computer Vision 1905322, Stage 3}
+
+\author{
+    \textbf{CV Team 00}\\[6pt]
+    Rania Qasem Ali Abu Al-Samen (0228867)\\[6pt]
+    \small The University of Jordan, First Semester 2026--2027
+}
+
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+I built the box re-check, the improvement named in our Stage 2 proposal. It cuts out every box that the cascade proposes, measures 841 numbers from it (HOG, LBP histograms and five shape values), re-scores the box with a logistic regression and moves its edges with a ridge regression. The code is in \texttt{src/features.py} and \texttt{src/recheck.py}, with tests in \texttt{tests/test\_features.py} and \texttt{tests/test\_recheck.py} and a notebook, \texttt{notebooks/05\_box\_recheck\_v2.ipynb}.
+
+My commits are 64c6db9 (features), 7a94a06 (re-check model) and 63f0c4a (notebook and results), all made directly on main.
+
+I know it works because 16 tests for these two files pass, among the 38 in the suite. They check, for example, that feature vectors have the declared length, that boxes stay inside the image and that refinement moves boxes towards the reference. In notebook 05 the re-check was trained on 1,000 training photographs and run on the 774 hold-out images, where $F_1$ rose from 0.551 to 0.676 (gain 0.125, 95\% interval 0.086 to 0.166). The output files are in \texttt{results/recheck}. The whole pipeline is slower, 33.4 ms against 12.5 ms per image.
+
+\end{document}

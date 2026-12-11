@@ -1,0 +1,42 @@
+% =========================================================
+% Packages.tex -- every package the template needs.
+% DO NOT EDIT unless the instructor tells you to. Adding or
+% removing packages may stop the report compiling, and the
+% page layout must be identical for every team.
+% =========================================================
+
+% ---------- Encoding, fonts and language (British spelling) ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[british]{babel}
+\usepackage{microtype}
+
+% ---------- Page layout (fixed for all teams) ----------
+\usepackage[a4paper,margin=25mm]{geometry}
+\setlength{\parskip}{4pt}
+
+% ---------- Mathematics ----------
+\usepackage{amsmath,amssymb}
+
+% ---------- Figures ----------
+\usepackage{graphicx}
+\graphicspath{{figs/}}          % all figures live in the figs/ folder
+\usepackage{caption}
+\usepackage{subcaption}         % side-by-side images, e.g. input / baseline / improved
+\captionsetup{font=small,labelfont=bf}
+
+% ---------- Tables ----------
+\usepackage{booktabs}           % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+
+% ---------- Code listings (styles are in CodeSettings.tex) ----------
+\usepackage[table]{xcolor}
+\usepackage{listings}
+
+% ---------- Lists, links and URLs ----------
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}  % load last

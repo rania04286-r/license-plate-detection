@@ -1,0 +1,105 @@
+% body.tex -- Stage 3 progress report body.
+
+\section{Progress and changes since Stage 2}
+\label{sec:progress}
+
+{\sloppy We have audited and partitioned the data, trained the baseline and evaluated it on validation images. Code, models and results are in \url{https://github.com/rania04286-r/license-plate-detection}. The test partition is untouched, and our evaluation module refuses to load it before Stage 5.\par}
+
+We received no written feedback on the proposal, so we list our own changes. Stage 3 differs from it in four ways. The partition sizes changed (Table~\ref{tab:split}): the same 8,353 groups were numbered differently on a re-run, so the random split differed. Forty-eight boxes stick out of their image by one pixel, which the proposal missed, and we clipped them. The baseline has two cascades, not one (Section~\ref{sec:baseline}). And we timed it on a laptop; we will repeat the timing on Colab, the device named in Stage 2.
+
+\section{Data and partition}
+\label{sec:data}
+
+All 10,125 images open, all have annotations, and all 10,637 boxes (one class) are valid once the 48 are clipped; nothing was excluded. Longer sides run from 100 to 5,568 pixels, 73\% of the images are 472 by 303, and the median plate covers 2.3\% of its image. About 4,900 file names start with CarLongPlate (mostly gate frames) and 2,700 with xemay (mostly motorbikes), so we also report by family.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Partitions, with the proposal's Table~1 for comparison. Validation is split by group into a tuning half (750 images) and a hold-out half (774 images, 815 plates).}
+    \label{tab:split}
+    \small
+    \begin{tabularx}{\textwidth}{@{}lrrrX@{}}
+        \toprule
+        Partition & Images & Groups & Plates & Stage 2 images / plates \\
+        \midrule
+        Train      & 7,009 & 5,847 & 7,339 & 7,049 / 7,402 \\
+        Validation & 1,524 & 1,253 & 1,607 & 1,492 / 1,587 \\
+        Test       & 1,592 & 1,253 & 1,691 & 1,584 / 1,648 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+To keep look-alike images together, we fingerprint every image and its mirror with a 64-bit difference hash, link images within three bits, and also link the file names of 482 augmented copies of 127 source photographs. This gives 8,353 groups (946 with two or more images), and GroupShuffleSplit (seed 42) sends whole groups to train, validation or test (Table~\ref{tab:split}). Roboflow's own split would leak: 255 of its 1,020 test images have a twin in train or validation, against none in ours. Nine automatic checks on the manifest (\texttt{results/manifest.csv}) pass. One limitation remains: 536 of our 1,592 test images have a training or validation picture within four to six fingerprint bits (same cameras, different photographs), so scores may be somewhat optimistic.
+
+
+\section{Baseline}
+\label{sec:baseline}
+
+\textbf{Preprocessing.} Images are converted to greyscale, resized to a longer side of 640 pixels and contrast-equalised, so that one window size fits plates of similar real size and brightness differences between cameras shrink.
+
+\textbf{Detector.} The baseline is a cascade of boosted classifiers on LBP features \cite{viola2001rapid,ojala2002multiresolution}, run with OpenCV \cite{bradski2000opencv}. A window slides over the image at several scales and must pass a chain of stages, most windows failing an early one, which makes the search fast. A box survives if \texttt{minNeighbors} neighbouring windows also fire; non-maximum suppression (NMS, IoU 0.3) and a score threshold remove overlaps and weak boxes.
+
+\textbf{Two cascades.} Plate width-to-height ratios have a median of 2.19 and run from 1.11 to 4.17 (5th to 95th percentile), so we train a wide cascade (window 52 by 16 pixels, ratios 2.2 to 7.0) and a square one (32 by 24, ratios 0.7 to 2.2), which cover all but 29 plates (0.3\%). Positives are training plates resized to the window (3,538 wide, 3,509 square); negatives are 4,865 background patches. We used \texttt{opencv\_traincascade} (3.4.20, built on Colab; our code writes the sample files) with 1,800 positives and 2,700 negatives per stage, hit rate 0.995, false-alarm rate 0.5 and at most 14 stages. The wide cascade stopped at 11 stages, the square one used 14.
+
+\textbf{Settings.} We compared scale factors 1.1 and 1.2 with \texttt{minNeighbors} 2, 3 and 5 on 400 tuning images ($F_1$ 0.510 to 0.575) and chose 1.2, 5 and a score threshold of 1.845, applied unchanged to the hold-out half.
+
+\section{Initial results}
+\label{sec:results}
+
+A detection is correct when its intersection over union (IoU) with an unmatched reference box is at least 0.5. The main metric is $F_1 = 2PR/(P+R)$ for precision $P$ and recall $R$, with 95\% bootstrap intervals over whole groups (1,000 resamples, seed 42). Table~\ref{tab:results} covers the 774 hold-out images, which hold 815 plates.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Hold-out results. AP is average precision; times are mean milliseconds per image on a Windows 11 laptop (Intel 13th-generation CPU, Python 3.13.3, OpenCV 4.14.0). The second row is Section~\ref{sec:recheck}, with the whole pipeline timed.}
+    \label{tab:results}
+    \small
+    \begin{tabularx}{\textwidth}{@{}Xrrcrcr@{}}
+        \toprule
+        Method & $P$ & $R$ & $F_1$ (95\% CI) & AP & TP/FP/FN & ms \\
+        \midrule
+        Baseline & 0.540 & 0.562 & 0.551 (0.507--0.594) & 0.443 & 458/390/357 & 12.5 \\
+        Baseline + re-check & 0.666 & 0.686 & 0.676 (0.636--0.719) & 0.664 & 559/280/256 & 33.4 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The baseline finds 458 of the 815 plates. Of its 390 false alarms, 163 overlap a plate with an IoU between 0.1 and 0.5, 227 sit on background and none is a duplicate. Recall is 0.653 for 369 square plates but 0.488 for 443 wide ones, and 95 of the 812 plates that fit a window (11.7\%) are smaller than it after resizing. $F_1$ is 0.957 on xemay (149 images), 0.594 on CarLongPlateGen (311) and 0.26 to 0.50 on the other 314 (small samples, wide intervals). The image-level interval in \texttt{results\_table.csv} (0.515--0.585) is narrower; we use the group-level one.
+
+Figure~\ref{fig:examples} shows typical cases. The failures in the bottom row are boxes that cover only the middle of a plate, one on a date stamp and one on a speed bump; the narrow boxes suggest that the window locks onto the characters rather than the plate frame.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{examples.png}
+    \caption{Baseline on hold-out images (green: reference, red: detection). Top: correct detections. Bottom: a box covering half a plate, a box on a date stamp and a box on a speed bump.}
+    \label{fig:examples}
+\end{figure}
+
+\section{A first check of the box re-check}
+\label{sec:recheck}
+
+We also ran a first check of the improvement from Stage 2. The cascade runs loosely (\texttt{minNeighbors} 1), and each proposed box is cut out with a 15\% margin and resized to 64 by 32 pixels, giving 841 numbers: HOG \cite{dalal2005histograms} (756), LBP histograms (80) and five shape values. A logistic regression re-scores the box and a ridge regression moves its edges \cite{pedregosa2011scikit}, trained on 12,886 boxes from 1,000 training photographs; the threshold (0.664) came from the tuning half.
+
+On the hold-out images $F_1$ rises from 0.551 to 0.676, a gain of 0.125 (95\% paired interval 0.086 to 0.166). This meets the Stage 2 criterion (at least 0.10, interval above zero). The loose cascade covers 69.5\% of the plates and the re-check reaches 68.6\%, so recall is near the cascade's ceiling. The whole pipeline takes 33.4 ms (21.2 for the cascade, 12.2 for the re-check). However, 165 of the 774 images got worse (two drawn at random show an oversized box and a shifted one), against 168 with a plate recovered and 179 with wrong boxes removed; the groups overlap. This is one run, a development check and not the Stage 4 result.
+
+\section{Plan for Stage 4 and reproducibility}
+\label{sec:plan}
+
+Stage 4 needs the improved method, one ablation, two robustness checks and five failure cases on the same validation partition, with settings and seeds recorded. Table~\ref{tab:plan} follows the Stage 2 allocation, and each run changes one thing.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Stage 4 experiments.}
+    \label{tab:plan}
+    \small
+    \begin{tabularx}{\textwidth}{@{}lXX@{}}
+        \toprule
+        Member & Change between runs & Expectation \\
+        \midrule
+        Alma  & NMS IoU 0.2 to 0.5; threshold grid & Small: no duplicate false alarms \\
+        Laya  & Working size 640, 800, 1,024; CLAHE & More recall for the 95 small plates \\
+        Rania & Drop HOG, LBP, shape or refinement; 3 seeds & Which part gives the gain \\
+        Asmaa & Dimmer images; blur; five failure cases & Where the method breaks \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The README gives the notebook order, \texttt{environment.txt} the package versions, and \texttt{python -m unittest discover tests} runs 38 tests. The submitted version is tagged \texttt{stage3}. We use the Roboflow dataset \cite{roboflow2022plates} (CC BY 4.0), OpenCV and scikit-learn, and no pretrained models. Claude, an AI tool, helped in the development of the code.

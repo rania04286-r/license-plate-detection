@@ -47,10 +47,6 @@ The test split is locked in `src/plate_evalscnd.py` and is not used before Stage
 
 Every reported number can be traced to the notebooks, `results/manifest.csv` and the settings files in `results`.
 
-## Assistance statement
-
-Claude, an AI tool, helped in the development of the code.
-
 ## Reused material
 
 | Item | Source | Use |

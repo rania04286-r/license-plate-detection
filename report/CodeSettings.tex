@@ -1,0 +1,69 @@
+% =========================================================
+% CodeSettings.tex -- styles for code excerpts in the report.
+% DO NOT EDIT. Use the styles as shown in body.tex:
+%   \begin{lstlisting}[style=pythoncv, caption={...}, label={lst:...}]
+% Keep excerpts short; the full code belongs in the submission.
+% =========================================================
+
+\definecolor{codebg}{RGB}{247,249,250}
+\definecolor{codeframe}{RGB}{213,223,228}
+\definecolor{codekw}{RGB}{21,50,71}
+\definecolor{codecv}{RGB}{20,122,131}
+\definecolor{codestr}{RGB}{163,21,21}
+\definecolor{codecom}{RGB}{97,113,125}
+\definecolor{codenum}{RGB}{140,150,158}
+
+% ---------- Base style shared by every listing ----------
+\lstdefinestyle{cvbase}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{codeframe},
+  numbers=left, numberstyle=\tiny\color{codenum}, numbersep=6pt,
+  xleftmargin=1.5em, framexleftmargin=1.5em,
+  breaklines=true, breakatwhitespace=true,
+  showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true,
+  captionpos=b,
+  upquote=true
+}
+
+% ---------- Python with OpenCV, NumPy and scikit-image highlighting ----------
+\lstdefinestyle{pythoncv}{
+  style=cvbase,
+  language=Python,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecom}\itshape,
+  stringstyle=\color{codestr},
+  morekeywords={True,False,None,as,with,yield,lambda},
+  % Library names and common calls are shown in teal
+  emph={cv2,np,numpy,skimage,sklearn,torch,plt},
+  emphstyle=\color{codecv}\bfseries,
+  emph={[2]imread,imwrite,cvtColor,GaussianBlur,medianBlur,bilateralFilter,
+        threshold,adaptiveThreshold,Canny,Sobel,Laplacian,findContours,
+        drawContours,contourArea,morphologyEx,getStructuringElement,
+        connectedComponentsWithStats,distanceTransform,watershed,
+        HoughCircles,HoughLinesP,resize,equalizeHist,createCLAHE,
+        SIFT_create,ORB_create,BFMatcher,findHomography,warpPerspective,
+        array,zeros,ones,mean,std,sum,logical_and,logical_or},
+  emphstyle={[2]\color{codecv}},
+  % OpenCV constants, e.g. cv2.COLOR_BGR2GRAY, cv2.THRESH_OTSU
+  morekeywords=[3]{COLOR_BGR2GRAY,COLOR_BGR2HSV,COLOR_BGR2LAB,THRESH_BINARY,
+        THRESH_BINARY_INV,THRESH_OTSU,MORPH_OPEN,MORPH_CLOSE,MORPH_ELLIPSE,
+        RETR_EXTERNAL,RETR_TREE,CHAIN_APPROX_SIMPLE,IMREAD_GRAYSCALE,
+        HOUGH_GRADIENT,NORM_HAMMING,RANSAC},
+  keywordstyle=[3]\color{codecv}\itshape
+}
+
+% ---------- Shell commands, e.g. how to reproduce the results ----------
+\lstdefinestyle{shell}{
+  style=cvbase,
+  language=bash, emph={}, emph={[2]{}},
+  numbers=none, xleftmargin=0pt, framexleftmargin=0pt,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecom}\itshape,
+  stringstyle=\color{codestr}
+}
+
+% ---------- Default: Python/OpenCV ----------
+\lstset{style=pythoncv}
+\renewcommand{\lstlistingname}{Listing}

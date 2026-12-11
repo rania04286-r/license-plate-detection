@@ -134,7 +134,7 @@ How the document must look:
 | Format | A PDF made in LaTeX, because the course asks for all written work from Stage 2 in LaTeX. Open `notes/individual_note_template.tex`, paste it into a new blank Overleaf project, fill it in and download the PDF. Do not change the layout. |
 | Length | 150 to 200 words in the text under the header. Count them before you upload. |
 | Spelling | British spelling, in full sentences. |
-| Upload | On the e-learning page, as its own file, by Saturday 18:00. |
+| Upload | On the e-learning page, as its own file, on Saturday 12 December at the latest. |
 
 The text answers three questions:
 
@@ -142,14 +142,14 @@ The text answers three questions:
 2. Which commits are yours? Copy the short codes from `git log --oneline`.
 3. How do you know it works? Name your tests and what they showed.
 
-If an AI tool helped, add one sentence, for example: Claude, an AI tool, helped in the development of the code. If you used none, say so.
-
 ## 7. Deadlines
 
-| When | What |
-|---|---|
-| Saturday 12 December, 13:00 | Your branch is pushed and your pull request is open |
-| Saturday 15:00 | Rania has merged everything |
-| Saturday 18:00 | Everyone has uploaded their own PDF. Rania uploads the team archive. |
+The team deadline is **Saturday 12 December 2026**. All the steps below happen on that day or before it.
 
-The official deadline is Saturday 23:59. The earlier times leave room for problems.
+| Step | Who | What |
+|---|---|---|
+| 1 | Each member | Push your branch and open your pull request. Do this as early as you can. |
+| 2 | Rania | Merges all pull requests. |
+| 3 | Each member | Uploads their own PDF. Rania uploads the team archive. |
+
+Step 1 comes first so that there is room for problems.

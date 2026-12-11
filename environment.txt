@@ -1,0 +1,26 @@
+Environment used for the results in this archive
+date: 2026-12-11
+python: 3.13.3
+system: Windows-11-10.0.26300-SP0
+processor: Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+
+packages:
+  numpy==2.5.5
+  pandas==3.1.2
+  scipy==1.18.1
+  scikit-learn==1.10.0
+  scikit-image==0.26.0
+  matplotlib==3.11.2
+  pillow==13.0.0
+  tqdm==4.70.1
+  joblib==1.6.0
+  opencv-python==4.14.0.94
+  ipykernel==7.4.0
+
+cascade training (Google Colab):
+  OpenCV 3.4.20 built from source, tool opencv_traincascade
+  see colab/train_cascades.ipynb
+
+install:
+  python -m venv .venv
+  .venv\Scripts\python -m pip install -r requirements.txt
