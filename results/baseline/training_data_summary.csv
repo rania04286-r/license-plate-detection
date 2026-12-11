@@ -1,0 +1,3 @@
+view,window,aspect from,aspect to,positive crops,used per stage
+wide,52 x 16,2.2,7.0,3538,1800
+square,32 x 24,0.7,2.2,3509,1800

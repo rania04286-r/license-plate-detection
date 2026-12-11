@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "work_side": 640,
+  "stages": 14,
+  "negatives": 4865,
+  "views": {
+    "wide": {
+      "w": 52,
+      "h": 16,
+      "positives": 3538,
+      "num_pos": 1800,
+      "num_neg": 2700
+    },
+    "square": {
+      "w": 32,
+      "h": 24,
+      "positives": 3509,
+      "num_pos": 1800,
+      "num_neg": 2700
+    }
+  }
+}
