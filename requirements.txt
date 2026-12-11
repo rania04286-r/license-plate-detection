@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+scikit-learn
+scikit-image
+matplotlib
+pillow
+tqdm
+joblib
+opencv-python>=4.8,<5
+ipykernel
