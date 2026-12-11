@@ -1,0 +1,10 @@
+,count
+images,10125
+unreadable images,0
+missing or malformed annotation files,0
+image size differs from annotation size,0
+images with no plate,9
+images with a box sticking out by 1 or 2 pixels,48
+images with an unusable box,0
+extra copies of exact duplicate files,67
+plates in total,10637
