@@ -1,0 +1,36 @@
+{
+  "method": "LBP cascade baseline (two cascades: wide and square)",
+  "scale_factor": 1.2,
+  "min_neighbors": 5,
+  "score_threshold": 1.8454,
+  "nms_iou": 0.3,
+  "iou_threshold": 0.5,
+  "work_side": 640,
+  "windows": {
+    "wide": [
+      52,
+      16
+    ],
+    "square": [
+      32,
+      24
+    ]
+  },
+  "tune_images": 400,
+  "tune_seed": 42,
+  "hold_images": 774,
+  "hold_plates": 815,
+  "precision": 0.5401,
+  "recall": 0.562,
+  "f1": 0.5508,
+  "f1_ci": [
+    0.5073377169027218,
+    0.5940144957444407
+  ],
+  "ms_per_image": 12.5,
+  "machine": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.13.3",
+  "opencv": "4.14.0",
+  "date": "2026-12-11 22:56"
+}

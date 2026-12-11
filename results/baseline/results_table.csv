@@ -1,0 +1,2 @@
+Method,Precision,Recall,F1,F1 95% CI,AP,ms/image,FN,FP,FP duplicates,FP poorly placed,FP background
+LBP cascade baseline,0.5401,0.562,0.5508,0.515 to 0.585,0.443,12.5,357,390,0,163,227

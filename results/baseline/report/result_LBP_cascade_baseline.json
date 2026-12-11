@@ -1,0 +1,45 @@
+{
+  "name": "LBP cascade baseline",
+  "split": "val",
+  "n_images": 774,
+  "iou_threshold": 0.5,
+  "nms_iou": 0.3,
+  "min_score": 1.8454,
+  "tp": 458,
+  "fp": 390,
+  "fn": 357,
+  "fp_types": {
+    "dup": 0,
+    "loc": 163,
+    "bg": 227
+  },
+  "precision": 0.5401,
+  "recall": 0.562,
+  "f1": 0.5508,
+  "sec_per_image": 0.0125,
+  "sec_median": 0.01,
+  "seed": 0,
+  "ap": 0.44339273503466464,
+  "method": "LBP cascade baseline",
+  "settings": {},
+  "ci": {
+    "precision": [
+      0.5016741696967366,
+      0.5798840048840048
+    ],
+    "recall": [
+      0.5269542404340377,
+      0.598254439796958
+    ],
+    "f1": [
+      0.5152415901541355,
+      0.5848979588118033
+    ]
+  },
+  "device": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.13.3",
+  "opencv": "4.14.0",
+  "numpy": "2.5.5",
+  "date": "2026-12-11 22:56"
+}
