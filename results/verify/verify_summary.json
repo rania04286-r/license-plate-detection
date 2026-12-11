@@ -1,0 +1,23 @@
+{
+  "claims_matching": 23,
+  "claims_differing": [
+    "Table 1, train: images",
+    "Table 1, train: plates",
+    "Table 1, val: images",
+    "Table 1, val: plates",
+    "Table 1, test: images",
+    "Table 1, test: plates",
+    "invalid boxes"
+  ],
+  "checks_failed": [],
+  "our_test_images_within_3_bits_of_train_or_val": 0,
+  "roboflow_test_images_within_3_bits_of_train_or_valid": 217,
+  "regroup": {
+    "bits_limit_found": 3,
+    "groups_rebuilt": 8353,
+    "groups_in_manifest": 8353,
+    "same_grouping": true,
+    "same_split": true,
+    "same_validation_halves": true
+  }
+}

@@ -1,0 +1,109 @@
+== Stage 2 claims against the real manifest ==
+                                             claim stage 2 says   found verdict                                                               note
+                                            images        10125   10125   match                                                                   
+                          plates (reference boxes)        10637   10637   match                                                                   
+           median plate area, percent of the image          2.3   2.319   match                                                                   
+         image size, smallest longer side (pixels)          100     100   match                        Stage 2 meant the longer side of each image
+          image size, largest longer side (pixels)         5568    5568   match                                                                   
+                images that are 472 x 303, percent           73  73.017   match                                                                   
+images whose name starts with CarLongPlate (about)         4900    4904   match                                                                   
+       images whose name starts with xemay (about)         2700    2733   match                                                                   
+                  edited copies found by file name          482     482   match                                                                   
+      source photographs behind the named pictures          127     127   match                 118 of the originals are themselves in the dataset
+                              Roboflow test images         1020    1020   match                                                                   
+         ... of them with a twin in train or valid          255     255   match                                                                   
+                                 ... same, percent         25.0    25.0   match                                                                   
+                                   groups in total         8353    8353   match                                                                   
+                    groups with two or more images          946     946   match                                                                   
+                        images inside those groups         2718    2718   match                                                                   
+                            Table 1, train: images         7049    7009 differs                          Stage 2 Table 1 differs from the manifest
+                            Table 1, train: groups         5847    5847   match                                                                   
+                            Table 1, train: plates         7402    7339 differs                          Stage 2 Table 1 differs from the manifest
+                              Table 1, val: images         1492    1524 differs                          Stage 2 Table 1 differs from the manifest
+                              Table 1, val: groups         1253    1253   match                                                                   
+                              Table 1, val: plates         1587    1607 differs                          Stage 2 Table 1 differs from the manifest
+                             Table 1, test: images         1584    1592 differs                          Stage 2 Table 1 differs from the manifest
+                             Table 1, test: groups         1253    1253   match                                                                   
+                             Table 1, test: plates         1648    1691 differs                          Stage 2 Table 1 differs from the manifest
+                 share of groups in train, percent           70    70.0   match                                                                   
+                   share of groups in val, percent           15    15.0   match                                                                   
+                  share of groups in test, percent           15    15.0   match                                                                   
+                            unreadable image files            0       0   match                                                                   
+                                     invalid boxes            0      48 differs boxes sticking out of the image by 1 pixel, clipped in notebook 02
+
+== Leakage and consistency checks ==
+                                             check  found  expected result
+         groups that appear in more than one split      0         0   pass
+   name numbers that appear in more than one split      0         0   pass
+identical files that appear in more than one split      0         0   pass
+                          image names listed twice      0         0   pass
+      validation groups that appear in both halves      0         0   pass
+                  validation images without a half      0         0   pass
+                 non-validation images with a half      0         0   pass
+                boxes outside their image or empty      0         0   pass
+images whose plate count differs from the box list      0         0   pass
+
+== Splits (images, groups, plates) ==
+       images  groups  plates  share_of_groups_percent
+split                                                 
+train    7009    5847    7339                     70.0
+val      1524    1253    1607                     15.0
+test     1592    1253    1691                     15.0
+
+== Plate shape ==
+                         value
+aspect, 5th percentile    1.11
+aspect, 25th percentile   1.36
+aspect, 50th percentile   2.19
+aspect, 75th percentile   3.30
+aspect, 95th percentile   4.17
+
+== Plates by cascade window ==
+        plates  median_aspect  smaller_than_window  share_of_plates_percent  smaller_than_window_percent
+view                                                                                                    
+none        29           0.52                    0                      0.3                          0.0
+square    5310           1.36                  439                     49.9                          8.3
+wide      5298           3.30                  628                     49.8                         11.9
+
+== Plates a cascade cannot find (outside both windows, or smaller than the window at 640 px) ==
+ plates  outside_both_windows  smaller_than_window  recall_ceiling_percent
+  10637                    29                 1067                    89.7
+
+== Closest picture in another split, by fingerprint bits (rows: pictures counted by their closest distance) ==
+                                       0 (same fingerprint)  1 to 3  4 to 6  7 to 8  9 to 12  13 or more
+our test vs our train+val                                 0       0     536     242      396         418
+our val vs our train                                      0       0     373     244      407         500
+Roboflow test vs Roboflow train+valid                    62     155     213     121      233         236
+
+== Rebuilding the groups and split from the fingerprints ==
+bits_limit_found             3
+groups_rebuilt            8353
+groups_in_manifest        8353
+same_grouping             True
+same_split                True
+same_validation_halves    True
+
+== Summary ==
+{
+  "claims_matching": 23,
+  "claims_differing": [
+    "Table 1, train: images",
+    "Table 1, train: plates",
+    "Table 1, val: images",
+    "Table 1, val: plates",
+    "Table 1, test: images",
+    "Table 1, test: plates",
+    "invalid boxes"
+  ],
+  "checks_failed": [],
+  "our_test_images_within_3_bits_of_train_or_val": 0,
+  "roboflow_test_images_within_3_bits_of_train_or_valid": 217,
+  "regroup": {
+    "bits_limit_found": 3,
+    "groups_rebuilt": 8353,
+    "groups_in_manifest": 8353,
+    "same_grouping": true,
+    "same_split": true,
+    "same_validation_halves": true
+  }
+}

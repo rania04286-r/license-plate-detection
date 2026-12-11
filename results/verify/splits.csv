@@ -1,0 +1,4 @@
+split,images,groups,plates,share_of_groups_percent
+train,7009,5847,7339,70.0
+val,1524,1253,1607,15.0
+test,1592,1253,1691,15.0

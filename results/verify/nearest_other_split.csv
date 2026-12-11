@@ -1,0 +1,4 @@
+,0 (same fingerprint),1 to 3,4 to 6,7 to 8,9 to 12,13 or more
+our test vs our train+val,0,0,536,242,396,418
+our val vs our train,0,0,373,244,407,500
+Roboflow test vs Roboflow train+valid,62,155,213,121,233,236

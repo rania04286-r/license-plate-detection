@@ -1,0 +1,10 @@
+check,found,expected,result
+groups that appear in more than one split,0,0,pass
+name numbers that appear in more than one split,0,0,pass
+identical files that appear in more than one split,0,0,pass
+image names listed twice,0,0,pass
+validation groups that appear in both halves,0,0,pass
+validation images without a half,0,0,pass
+non-validation images with a half,0,0,pass
+boxes outside their image or empty,0,0,pass
+images whose plate count differs from the box list,0,0,pass
