@@ -1,0 +1,43 @@
+test_build_writes_lists_and_uses_only_training_rows (test_cascade_data.BuildTests.test_build_writes_lists_and_uses_only_training_rows) ... ok
+test_negatives_never_contain_a_plate (test_cascade_data.CropTests.test_negatives_never_contain_a_plate) ... ok
+test_positive_crops_have_window_size (test_cascade_data.CropTests.test_positive_crops_have_window_size) ... ok
+test_small_image_gives_no_negatives (test_cascade_data.CropTests.test_small_image_gives_no_negatives) ... ok
+test_tiny_plate_is_skipped (test_cascade_data.CropTests.test_tiny_plate_is_skipped) ... ok
+test_view_of (test_cascade_data.ViewTests.test_view_of) ... ok
+test_longest_side_is_working_side (test_cascade_data.WorkingSizeTests.test_longest_side_is_working_side) ... ok
+test_boxes_are_mapped_back_to_original_pixels (test_detector.MappingTests.test_boxes_are_mapped_back_to_original_pixels) ... ok
+test_memo_is_used_for_identical_images (test_detector.MappingTests.test_memo_is_used_for_identical_images) ... ok
+test_bad_file_raises (test_detector.PretrainedCascadeTests.test_bad_file_raises) ... ok
+test_runs_with_a_real_cascade_file (test_detector.PretrainedCascadeTests.test_runs_with_a_real_cascade_file) ... ok
+test_recheck_detector_maps_boxes_back_and_reuses_candidates (test_detector.RecheckPipelineTests.test_recheck_detector_maps_boxes_back_and_reuses_candidates) ... ok
+test_box_on_image_border_is_handled (test_features.FeatureTests.test_box_on_image_border_is_handled) ... ok
+test_default_length (test_features.FeatureTests.test_default_length) ... ok
+test_empty_candidate_list (test_features.FeatureTests.test_empty_candidate_list) ... ok
+test_lbp_histograms_sum_to_one_per_cell (test_features.FeatureTests.test_lbp_histograms_sum_to_one_per_cell) ... ok
+test_length_matches_declared_length (test_features.FeatureTests.test_length_matches_declared_length) ... ok
+test_patch_has_fixed_size (test_features.FeatureTests.test_patch_has_fixed_size) ... ok
+test_plate_and_background_differ (test_features.FeatureTests.test_plate_and_background_differ) ... ok
+test_same_input_gives_same_vector (test_features.FeatureTests.test_same_input_gives_same_vector) ... ok
+test_half_overlap (test_recheck.IouTests.test_half_overlap) ... ok
+test_identical_and_disjoint (test_recheck.IouTests.test_identical_and_disjoint) ... ok
+test_apply_returns_boxes_inside_image (test_recheck.RecheckTests.test_apply_returns_boxes_inside_image) ... ok
+test_apply_with_no_candidates (test_recheck.RecheckTests.test_apply_with_no_candidates) ... ok
+test_examples_have_consistent_shapes (test_recheck.RecheckTests.test_examples_have_consistent_shapes) ... ok
+test_refinement_can_be_switched_off (test_recheck.RecheckTests.test_refinement_can_be_switched_off) ... ok
+test_refinement_moves_boxes_toward_reference (test_recheck.RecheckTests.test_refinement_moves_boxes_toward_reference) ... ok
+test_scores_separate_plates_from_background (test_recheck.RecheckTests.test_scores_separate_plates_from_background) ... ok
+test_box_outside_image_is_caught (test_verify.ClaimTests.test_box_outside_image_is_caught) ... ok
+test_claims_flag_a_different_image_count (test_verify.ClaimTests.test_claims_flag_a_different_image_count) ... ok
+test_consistent_manifest_passes_every_check (test_verify.ClaimTests.test_consistent_manifest_passes_every_check) ... ok
+test_name_linked_copies_are_counted (test_verify.ClaimTests.test_name_linked_copies_are_counted) ... ok
+test_shapes_and_ceiling (test_verify.ClaimTests.test_shapes_and_ceiling) ... ok
+test_split_group_is_caught (test_verify.ClaimTests.test_split_group_is_caught) ... ok
+test_nearest_distance_sees_twin_and_flipped_twin (test_verify.FingerprintTests.test_nearest_distance_sees_twin_and_flipped_twin) ... ok
+test_regroup_notices_a_changed_manifest (test_verify.FingerprintTests.test_regroup_notices_a_changed_manifest) ... ok
+test_regroup_reproduces_the_manifest (test_verify.FingerprintTests.test_regroup_reproduces_the_manifest) ... ok
+test_whole_run_writes_every_file (test_verify.RunTests.test_whole_run_writes_every_file) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 4.498s
+
+OK
