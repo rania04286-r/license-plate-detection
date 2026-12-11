@@ -1,0 +1,3 @@
+Method,Precision,Recall,F1,F1 95% CI,Diff vs LBP cascade baseline,Diff 95% CI,Verdict,FN,FP,ms/image
+LBP cascade baseline,0.5401,0.562,0.5508,0.507 to 0.594,baseline,,,357,390,12.5
+LBP cascade + box re-check v2,0.6663,0.6859,0.6759,0.636 to 0.719,+0.1251,+0.086 to +0.166,better,256,280,12.2

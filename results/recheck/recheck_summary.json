@@ -1,0 +1,29 @@
+{
+  "method": "LBP cascade + box re-check v2 (development check, not the Stage 4 experiment)",
+  "features": {
+    "hog": true,
+    "lbp": true,
+    "shape": true,
+    "cell": 8,
+    "orientations": 9,
+    "length": 841
+  },
+  "train_photos": 1000,
+  "train_boxes": 12886,
+  "threshold": 0.6641764044761658,
+  "candidate_min_neighbors": 1,
+  "hold_images": 774,
+  "baseline_f1": 0.5508,
+  "recheck_precision": 0.6663,
+  "recheck_recall": 0.6859,
+  "recheck_f1": 0.6759,
+  "f1_difference": 0.1251,
+  "f1_difference_ci": [
+    0.08613770779704362,
+    0.16618169987297393
+  ],
+  "candidate_recall": 0.6945,
+  "cascade_ms": 21.2,
+  "recheck_ms": 12.2,
+  "date": "2026-12-11 23:03"
+}
