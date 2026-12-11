@@ -1,0 +1,5 @@
+split,images,groups,plates
+test,1592,1253,1691
+train,7009,5847,7339
+val,1524,1253,1607
+all,10125,8353,10637
