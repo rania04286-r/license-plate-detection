@@ -4,6 +4,8 @@ Course project for Computer Vision (1905322), University of Jordan, first semest
 
 The task is to find licence plates in photographs (one box per plate, with a score). The baseline is a pair of OpenCV LBP cascades. The planned improvement re-checks the cascade's boxes with HOG and LBP histogram features and refines their edges.
 
+Team members: start with [TEAM_GUIDE.md](TEAM_GUIDE.md).
+
 ## Layout
 
 | Folder | Content |
@@ -16,6 +18,7 @@ The task is to find licence plates in photographs (one box per plate, with a sco
 | `models` | Trained cascades and the re-check model |
 | `results` | Manifest and the evidence produced by the notebooks |
 | `report` | Stage 3 report (LaTeX source and PDF) |
+| `notes` | LaTeX template for the individual notes |
 | `data`, `outputs` | Dataset and large intermediate files (not tracked) |
 
 ## Setup
@@ -42,9 +45,11 @@ Place the Roboflow Pascal VOC export (version 12) in `data/raw`, so that `data/r
 
 The test split is locked in `src/plate_evalscnd.py` and is not used before Stage 5.
 
+Every reported number can be traced to the notebooks, `results/manifest.csv` and the settings files in `results`.
+
 ## Assistance statement
 
-The code in this repository was written with the help of a generative AI assistant (Claude, Anthropic). Rania Qasem Ali Abu Al-Samen ran the code, checked its outputs and committed it. Every reported number can be traced to the notebooks, `results/manifest.csv` and the settings files in `results`.
+Claude, an AI tool, helped in the development of the code.
 
 ## Reused material
 
