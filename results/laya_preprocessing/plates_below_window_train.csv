@@ -1,0 +1,5 @@
+side,plates,smaller_than_window,smaller_pct,other_shape,other_shape_pct,findable_pct
+480,7339,1341,18.3,20,0.3,81.5
+640,7339,718,9.8,20,0.3,89.9
+800,7339,437,6.0,20,0.3,93.8
+960,7339,310,4.2,20,0.3,95.5
