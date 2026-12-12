@@ -10,6 +10,20 @@ test_memo_is_used_for_identical_images (test_detector.MappingTests.test_memo_is_
 test_bad_file_raises (test_detector.PretrainedCascadeTests.test_bad_file_raises) ... ok
 test_runs_with_a_real_cascade_file (test_detector.PretrainedCascadeTests.test_runs_with_a_real_cascade_file) ... ok
 test_recheck_detector_maps_boxes_back_and_reuses_candidates (test_detector.RecheckPipelineTests.test_recheck_detector_maps_boxes_back_and_reuses_candidates) ... ok
+test_bootstrap_is_repeatable_with_group_seed (test_evaluation.TestEvaluation.test_bootstrap_is_repeatable_with_group_seed) ... ok
+test_duplicate_prediction_is_false_positive (test_evaluation.TestEvaluation.test_duplicate_prediction_is_false_positive) ... ok
+test_empty_predictions_count_missed_boxes (test_evaluation.TestEvaluation.test_empty_predictions_count_missed_boxes) ... ok
+test_evaluate_blocks_test_rows_before_reading_images (test_evaluation.TestEvaluation.test_evaluate_blocks_test_rows_before_reading_images) ... ok
+test_evaluation_counts_and_f1 (test_evaluation.TestEvaluation.test_evaluation_counts_and_f1) ... ok
+test_iou_disjoint (test_evaluation.TestEvaluation.test_iou_disjoint) ... ok
+test_iou_empty_box (test_evaluation.TestEvaluation.test_iou_empty_box) ... ok
+test_iou_identical (test_evaluation.TestEvaluation.test_iou_identical) ... ok
+test_iou_partial_and_symmetry (test_evaluation.TestEvaluation.test_iou_partial_and_symmetry) ... ok
+test_match_counts_at_iou_half (test_evaluation.TestEvaluation.test_match_counts_at_iou_half) ... ok
+test_nms_keeps_boxes_at_boundary (test_evaluation.TestEvaluation.test_nms_keeps_boxes_at_boundary) ... ok
+test_nms_removes_overlap_and_keeps_highest_score (test_evaluation.TestEvaluation.test_nms_removes_overlap_and_keeps_highest_score) ... ok
+test_team_settings (test_evaluation.TestEvaluation.test_team_settings) ... ok
+test_test_split_locked (test_evaluation.TestEvaluation.test_test_split_locked) ... ok
 test_box_on_image_border_is_handled (test_features.FeatureTests.test_box_on_image_border_is_handled) ... ok
 test_default_length (test_features.FeatureTests.test_default_length) ... ok
 test_empty_candidate_list (test_features.FeatureTests.test_empty_candidate_list) ... ok
@@ -18,6 +32,23 @@ test_length_matches_declared_length (test_features.FeatureTests.test_length_matc
 test_patch_has_fixed_size (test_features.FeatureTests.test_patch_has_fixed_size) ... ok
 test_plate_and_background_differ (test_features.FeatureTests.test_plate_and_background_differ) ... ok
 test_same_input_gives_same_vector (test_features.FeatureTests.test_same_input_gives_same_vector) ... ok
+test_clahe_clip_changes_the_result (test_preprocess_options.Contrast.test_clahe_clip_changes_the_result) ... ok
+test_clahe_differs_from_equalise (test_preprocess_options.Contrast.test_clahe_differs_from_equalise) ... ok
+test_equalise_and_clahe_raise_low_contrast (test_preprocess_options.Contrast.test_equalise_and_clahe_raise_low_contrast) ... ok
+test_every_option_returns_grey_uint8_of_same_size (test_preprocess_options.Contrast.test_every_option_returns_grey_uint8_of_same_size) ... ok
+test_none_keeps_the_grey_values (test_preprocess_options.Contrast.test_none_keeps_the_grey_values) ... ok
+test_unknown_contrast_raises (test_preprocess_options.Contrast.test_unknown_contrast_raises) ... ok
+test_default_equals_to_working (test_preprocess_options.DefaultMatchesTeamCode.test_default_equals_to_working) ... ok
+test_other_sides_equal_to_working (test_preprocess_options.DefaultMatchesTeamCode.test_other_sides_equal_to_working) ... ok
+test_steps_match_working_steps (test_preprocess_options.DefaultMatchesTeamCode.test_steps_match_working_steps) ... ok
+test_input_is_not_changed (test_preprocess_options.Helpers.test_input_is_not_changed) ... ok
+test_option_grid_covers_every_pair (test_preprocess_options.Helpers.test_option_grid_covers_every_pair) ... ok
+test_preprocessor_checks_settings_early (test_preprocess_options.Helpers.test_preprocessor_checks_settings_early) ... ok
+test_preprocessor_matches_function (test_preprocess_options.Helpers.test_preprocessor_matches_function) ... ok
+test_same_input_gives_same_output (test_preprocess_options.Helpers.test_same_input_gives_same_output) ... ok
+test_bad_side_raises (test_preprocess_options.WorkingSize.test_bad_side_raises) ... ok
+test_longer_side_is_side (test_preprocess_options.WorkingSize.test_longer_side_is_side) ... ok
+test_small_picture_is_enlarged (test_preprocess_options.WorkingSize.test_small_picture_is_enlarged) ... ok
 test_half_overlap (test_recheck.IouTests.test_half_overlap) ... ok
 test_identical_and_disjoint (test_recheck.IouTests.test_identical_and_disjoint) ... ok
 test_apply_returns_boxes_inside_image (test_recheck.RecheckTests.test_apply_returns_boxes_inside_image) ... ok
@@ -26,6 +57,11 @@ test_examples_have_consistent_shapes (test_recheck.RecheckTests.test_examples_ha
 test_refinement_can_be_switched_off (test_recheck.RecheckTests.test_refinement_can_be_switched_off) ... ok
 test_refinement_moves_boxes_toward_reference (test_recheck.RecheckTests.test_refinement_moves_boxes_toward_reference) ... ok
 test_scores_separate_plates_from_background (test_recheck.RecheckTests.test_scores_separate_plates_from_background) ... ok
+test_blur (test_robustness.TestRobustness.test_blur) ... ok
+test_dim (test_robustness.TestRobustness.test_dim) ... ok
+test_invalid_blur_size (test_robustness.TestRobustness.test_invalid_blur_size) ... ok
+test_invalid_factor (test_robustness.TestRobustness.test_invalid_factor) ... ok
+test_wrap_detector (test_robustness.TestRobustness.test_wrap_detector) ... ok
 test_box_outside_image_is_caught (test_verify.ClaimTests.test_box_outside_image_is_caught) ... ok
 test_claims_flag_a_different_image_count (test_verify.ClaimTests.test_claims_flag_a_different_image_count) ... ok
 test_consistent_manifest_passes_every_check (test_verify.ClaimTests.test_consistent_manifest_passes_every_check) ... ok
@@ -38,6 +74,6 @@ test_regroup_reproduces_the_manifest (test_verify.FingerprintTests.test_regroup_
 test_whole_run_writes_every_file (test_verify.RunTests.test_whole_run_writes_every_file) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 4.498s
+Ran 74 tests in 2.216s
 
 OK

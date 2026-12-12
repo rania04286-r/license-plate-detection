@@ -78,7 +78,7 @@ Figure~\ref{fig:examples} shows typical cases. The failures in the bottom row ar
 
 We also ran a first check of the improvement from Stage 2. The cascade runs loosely (\texttt{minNeighbors} 1), and each proposed box is cut out with a 15\% margin and resized to 64 by 32 pixels, giving 841 numbers: HOG \cite{dalal2005histograms} (756), LBP histograms (80) and five shape values. A logistic regression re-scores the box and a ridge regression moves its edges \cite{pedregosa2011scikit}, trained on 12,886 boxes from 1,000 training photographs; the threshold (0.664) came from the tuning half.
 
-On the hold-out images $F_1$ rises from 0.551 to 0.676, a gain of 0.125 (95\% paired interval 0.086 to 0.166). This meets the Stage 2 criterion (at least 0.10, interval above zero). The loose cascade covers 69.5\% of the plates and the re-check reaches 68.6\%, so recall is near the cascade's ceiling. The whole pipeline takes 33.4 ms (21.2 for the cascade, 12.2 for the re-check). However, 165 of the 774 images got worse (two drawn at random show an oversized box and a shifted one), against 168 with a plate recovered and 179 with wrong boxes removed; the groups overlap. This is one run, a development check and not the Stage 4 result.
+On the hold-out images $F_1$ rises from 0.551 to 0.676, a gain of 0.125 (95\% paired interval 0.086 to 0.166). This meets the Stage 2 criterion (at least 0.10, interval above zero). The loose cascade covers 69.5\% of the plates and the re-check reaches 68.6\%, so recall is near the cascade's ceiling. The whole pipeline takes 33.4 ms (21.2 for the cascade, 12.2 for the re-check). However, 165 of the 774 images got worse, against 168 with a plate recovered and 179 with wrong boxes removed; the groups overlap. This is one development run, not the Stage 4 result.
 
 \section{Plan for Stage 4 and reproducibility}
 \label{sec:plan}
@@ -102,4 +102,4 @@ Stage 4 needs the improved method, one ablation, two robustness checks and five 
     \end{tabularx}
 \end{table}
 
-The README gives the notebook order, \texttt{environment.txt} the package versions, and \texttt{python -m unittest discover tests} runs 38 tests. The submitted version is tagged \texttt{stage3}. We use the Roboflow dataset \cite{roboflow2022plates} (CC BY 4.0), OpenCV and scikit-learn, and no pretrained models. Claude, an AI tool, helped in the development of the code.
+The README gives the notebook order, \texttt{environment.txt} the package versions, and \texttt{python -m unittest discover tests} runs 74 tests, 36 added by Alma, Laya and Asmaa. The submitted version is tagged \texttt{stage3}. We use the Roboflow dataset \cite{roboflow2022plates} (CC BY 4.0), OpenCV and scikit-learn, and no pretrained models. Claude, an AI tool, helped in the development of the code.
