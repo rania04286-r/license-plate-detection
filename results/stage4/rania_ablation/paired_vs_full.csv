@@ -1,0 +1,13 @@
+variant,seed,f1_change_vs_full,ci_low,ci_high,interval_excludes_zero
+no HOG,42,-0.1209,-0.1569,-0.0812,True
+no LBP,42,0.003,-0.0145,0.0247,False
+no shape,42,-0.0186,-0.0375,-0.0005,True
+no refinement,42,0.0458,0.0261,0.0675,True
+no HOG,43,-0.1278,-0.1633,-0.0954,True
+no LBP,43,0.0004,-0.0218,0.0227,False
+no shape,43,-0.0064,-0.028,0.0118,False
+no refinement,43,0.0362,0.0126,0.0588,True
+no HOG,44,-0.1522,-0.1873,-0.1184,True
+no LBP,44,-0.0071,-0.0286,0.0136,False
+no shape,44,-0.0313,-0.0497,-0.0132,True
+no refinement,44,0.0225,0.0037,0.0425,True

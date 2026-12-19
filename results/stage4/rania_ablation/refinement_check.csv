@@ -1,0 +1,7 @@
+variant,seed,hits,mean IoU of hits,poorly placed,on background,missed plates
+full,42,559,0.685,126,155,256
+no refinement,42,572,0.738,85,113,243
+full,43,555,0.686,108,137,260
+no refinement,43,547,0.741,70,80,268
+full,44,552,0.691,83,110,263
+no refinement,44,567,0.742,65,106,248

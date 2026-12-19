@@ -1,0 +1,6 @@
+variant,HOG,LBP,shape,refinement,numbers per box
+full,True,True,True,True,841
+no HOG,False,True,True,True,85
+no LBP,True,False,True,True,761
+no shape,True,True,False,True,836
+no refinement,True,True,True,False,841

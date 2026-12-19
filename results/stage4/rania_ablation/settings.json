@@ -1,0 +1,65 @@
+{
+  "experiment": "ablation of the box re-check, one change per run",
+  "variants": {
+    "full": {
+      "hog": true,
+      "lbp": true,
+      "shape": true,
+      "refinement": true,
+      "numbers_per_box": 841
+    },
+    "no HOG": {
+      "hog": false,
+      "lbp": true,
+      "shape": true,
+      "refinement": true,
+      "numbers_per_box": 85
+    },
+    "no LBP": {
+      "hog": true,
+      "lbp": false,
+      "shape": true,
+      "refinement": true,
+      "numbers_per_box": 761
+    },
+    "no shape": {
+      "hog": true,
+      "lbp": true,
+      "shape": false,
+      "refinement": true,
+      "numbers_per_box": 836
+    },
+    "no refinement": {
+      "hog": true,
+      "lbp": true,
+      "shape": true,
+      "refinement": false,
+      "numbers_per_box": 841
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "train_photos_per_run": 1000,
+  "candidate_min_neighbors": 1,
+  "scale_factor": 1.2,
+  "logistic_C": 0.1,
+  "ridge_alpha": 10.0,
+  "work_side": 640,
+  "nms_iou": 0.3,
+  "iou_threshold": 0.5,
+  "tune_images": 400,
+  "hold_images": 774,
+  "hold_plates": 815,
+  "hold_evaluations": 15,
+  "baseline_f1": 0.5508,
+  "candidate_recall": 0.6945,
+  "cascade_ms": 14.5,
+  "machine": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.13.3",
+  "opencv": "4.14.0",
+  "date": "2026-12-19"
+}
