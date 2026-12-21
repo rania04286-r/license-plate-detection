@@ -1,0 +1,137 @@
+{
+  "system": "plate finder (cascades at two sizes + red areas + plate scorer) -> highest-scoring box -> plate type classifier",
+  "cascades": {
+    "files": [
+      "cascade_wide.xml",
+      "cascade_square.xml"
+    ],
+    "scale_factor": 1.2,
+    "min_neighbors": 1,
+    "sides": [
+      640,
+      1280
+    ]
+  },
+  "red_areas": {
+    "kept_on_tune": true,
+    "tune_check": [
+      {
+        "candidates": "cascades only",
+        "candidate_on_plate": 0.9438,
+        "top_box_on_plate": 0.8701,
+        "military_candidate_on_plate": 0.6944,
+        "military_top_box_on_plate": 0.6389
+      },
+      {
+        "candidates": "cascades + red areas",
+        "candidate_on_plate": 0.9558,
+        "top_box_on_plate": 0.8768,
+        "military_candidate_on_plate": 0.9444,
+        "military_top_box_on_plate": 0.8333
+      }
+    ],
+    "side": 1280,
+    "hue_at_most_or_at_least": [
+      10,
+      165
+    ],
+    "min_saturation": 70,
+    "min_value": 40,
+    "closing": 7,
+    "min_red_share": 0.35,
+    "width_to_height": [
+      0.8,
+      6.0
+    ],
+    "min_size": [
+      12,
+      6
+    ],
+    "areas_kept": 15,
+    "grown_by": [
+      0.0,
+      0.1
+    ]
+  },
+  "plate_scorer": {
+    "chosen_on_tune": "boosting",
+    "options": {
+      "logistic C=0.1": {
+        "tune_located": 0.7751,
+        "fit_seconds": 3.8
+      },
+      "forest": {
+        "tune_located": 0.838,
+        "fit_seconds": 90.7
+      },
+      "boosting": {
+        "tune_located": 0.8768,
+        "fit_seconds": 63.5
+      }
+    },
+    "features": [
+      "colour",
+      "shape",
+      "hog",
+      "lbp",
+      "box position"
+    ],
+    "train_photos": 1255,
+    "photos_per_class_at_most": 300,
+    "plate_iou": 0.5,
+    "background_iou_below": 0.3,
+    "background_per_photo_at_most": 20,
+    "plate_boxes": 4523,
+    "background_boxes": 23341
+  },
+  "working_size_check_tune": [
+    {
+      "sizes": "640",
+      "photos": 200,
+      "candidate_on_plate": 0.9,
+      "military_candidate_on_plate": 0.3333,
+      "cascade_ms_per_photo": 25.7
+    },
+    {
+      "sizes": "640 + 1280",
+      "photos": 200,
+      "candidate_on_plate": 0.925,
+      "military_candidate_on_plate": 0.4444,
+      "cascade_ms_per_photo": 110.4
+    },
+    {
+      "sizes": "640 + 1280 + 1920",
+      "photos": 200,
+      "candidate_on_plate": 0.94,
+      "military_candidate_on_plate": 0.6667,
+      "cascade_ms_per_photo": 283.8
+    }
+  ],
+  "type_classifier": {
+    "chosen_on_tune": "retrained with shifted boxes",
+    "options": {
+      "notebook 11 classifier": {
+        "tune_macro_f1": 0.9018,
+        "tune_accuracy": 0.9331
+      },
+      "retrained with shifted boxes": {
+        "tune_macro_f1": 0.9207,
+        "tune_accuracy": 0.9531
+      }
+    },
+    "retrained_on": "7005 annotated train plates + one shifted copy of each (shifts drawn from 3123 finder boxes, seed 42), same kind and settings as notebook 11"
+  },
+  "baseline_detector": {
+    "scale_factor": 1.2,
+    "min_neighbors": 5,
+    "work_side": 640
+  },
+  "box_choice": "highest score after cleaning and NMS, no score threshold",
+  "located_if_iou_at_least": 0.5,
+  "hold_plates": 772,
+  "seed": 42,
+  "device": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11",
+  "python": "3.13.2",
+  "opencv": "4.14.0",
+  "date": "2026-12-22"
+}

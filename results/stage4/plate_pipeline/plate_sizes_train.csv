@@ -1,0 +1,6 @@
+class,plates,median_width_at_640,share_too_small_at_640,share_too_small_at_1280
+car,3418,132.881,0.054,0.0
+motorbike,1870,115.254,0.0,0.0
+military,356,44.8,0.483,0.056
+diplomatic,55,130.977,0.073,0.018
+foreign,1306,137.692,0.074,0.02

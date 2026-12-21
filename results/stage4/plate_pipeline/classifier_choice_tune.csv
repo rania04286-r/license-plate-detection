@@ -1,0 +1,3 @@
+,tune_macro_f1,tune_accuracy
+notebook 11 classifier,0.9018,0.9331
+retrained with shifted boxes,0.9207,0.9531

@@ -1,0 +1,4 @@
+sizes,photos,candidate_on_plate,military_candidate_on_plate,cascade_ms_per_photo
+640,200,0.9,0.3333,25.7
+640 + 1280,200,0.925,0.4444,110.4
+640 + 1280 + 1920,200,0.94,0.6667,283.8
