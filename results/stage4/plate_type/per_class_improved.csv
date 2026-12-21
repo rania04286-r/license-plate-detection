@@ -1,0 +1,6 @@
+class,precision,recall,f1,plates
+car,0.9742,0.9974,0.9857,379
+motorbike,1.0,1.0,1.0,164
+military,0.9403,0.9403,0.9403,67
+diplomatic,0.0,0.0,0.0,10
+foreign,0.9216,0.9276,0.9246,152
