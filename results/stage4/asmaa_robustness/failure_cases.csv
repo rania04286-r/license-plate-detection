@@ -1,0 +1,6 @@
+Case,Image,Failure_Type,Original_TP,Original_FP,Original_FN,Dimmed_TP,Dimmed_FP,Dimmed_FN,Blurred_TP,Blurred_FP,Blurred_FN,Figure
+1,002f860e692757f7_jpg.rf.13e46a05e1ea522c14b5c0410f2bbfe9.jpg,Missed plate,0,2,1,0,3,1,1,3,0,case_1.png
+2,005706e3eb3d276f_jpg.rf.fc28efe96768ce9b299051c24a74121a.jpg,Poor localization,0,1,1,0,2,1,0,1,1,case_2.png
+3,001bebecea382500_jpg.rf.75aa509ed5569636354ae125d3aabc33.jpg,Background false positive,1,1,0,1,0,0,1,0,0,case_3.png
+4,31-198440-Principal_jpg.rf.ebaed37513a09e7d2e6ccfbb701c95d0.jpg,Blur recovered a plate,0,3,3,0,3,3,2,2,1,case_4.png
+5,brightnessquandoi39_jpg.rf.80c47cdfa05085b7e3478826080a8a99.jpg,Blur introduced a miss,1,2,1,0,2,2,0,0,2,case_5.png

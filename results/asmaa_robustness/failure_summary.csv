@@ -1,0 +1,7 @@
+image_index,condition,TP,FP,FN
+2,Original,0,2,1
+2,Dimmed,0,3,1
+2,Blurred,1,3,0
+3,Original,0,0,2
+3,Dimmed,0,0,2
+3,Blurred,0,0,2

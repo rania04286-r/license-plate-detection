@@ -1,0 +1,23 @@
+{
+  "experiment": "Stage 4 robustness",
+  "dataset": "validation hold-out only",
+  "hold_images": 774,
+  "conditions": {
+    "Original": "No changes",
+    "Dimmed": {
+      "factor": 0.6
+    },
+    "Blurred": {
+      "gaussian_kernel": 5
+    }
+  },
+  "models": [
+    "C:\\dev\\license-plate-detection\\models\\cascade_wide.xml",
+    "C:\\dev\\license-plate-detection\\models\\cascade_square.xml"
+  ],
+  "scale_factor": 1.2,
+  "min_neighbors": 5,
+  "score_threshold": 1.8454,
+  "nms_iou": 0.3,
+  "matching_iou": 0.5
+}
