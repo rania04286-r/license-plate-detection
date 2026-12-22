@@ -1,0 +1,11 @@
+compare,view,change,ci_low,ci_high,excludes_zero
+improved vs baseline,5 classes,-0.0102,-0.0522,0.0936,False
+improved vs baseline,"4 classes, diplomatic left out",0.0774,0.0506,0.1059,True
+without colour vs improved,5 classes,-0.0436,-0.0833,-0.015,True
+without colour vs improved,"4 classes, diplomatic left out",-0.0553,-0.0959,-0.02,True
+without shape vs improved,5 classes,0.0012,-0.0029,0.0075,False
+without shape vs improved,"4 classes, diplomatic left out",0.0014,-0.0036,0.0089,False
+without hog vs improved,5 classes,-0.0024,-0.0179,0.0131,False
+without hog vs improved,"4 classes, diplomatic left out",-0.005,-0.024,0.0122,False
+without lbp vs improved,5 classes,-0.0054,-0.0148,0.0022,False
+without lbp vs improved,"4 classes, diplomatic left out",-0.0069,-0.0172,0.0022,False

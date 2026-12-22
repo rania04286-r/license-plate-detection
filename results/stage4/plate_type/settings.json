@@ -1,0 +1,96 @@
+{
+  "task": "plate type classification: car, motorbike, military, diplomatic, foreign",
+  "labels": "from file names: CarLongPlate, xemay, quandoi, ngoaigiao, everything else foreign",
+  "plates": {
+    "train": 7005,
+    "tune": 747,
+    "hold": 772
+  },
+  "crop_size": [
+    96,
+    48
+  ],
+  "crop_margin": 0.05,
+  "grey_patch": [
+    64,
+    32
+  ],
+  "texture_contrast": "equalise",
+  "c_grid": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "class_weight": "balanced",
+  "runs": {
+    "baseline": {
+      "kind": "svm_linear",
+      "C": 0.1,
+      "features": [
+        "colour"
+      ]
+    },
+    "improved": {
+      "kind": "svm_rbf",
+      "C": 10.0,
+      "features": [
+        "colour",
+        "shape",
+        "hog",
+        "lbp"
+      ]
+    },
+    "without colour": {
+      "kind": "svm_rbf",
+      "C": 10.0,
+      "features": [
+        "shape",
+        "hog",
+        "lbp"
+      ]
+    },
+    "without shape": {
+      "kind": "svm_rbf",
+      "C": 10.0,
+      "features": [
+        "colour",
+        "hog",
+        "lbp"
+      ]
+    },
+    "without hog": {
+      "kind": "svm_rbf",
+      "C": 10.0,
+      "features": [
+        "colour",
+        "shape",
+        "lbp"
+      ]
+    },
+    "without lbp": {
+      "kind": "svm_rbf",
+      "C": 10.0,
+      "features": [
+        "colour",
+        "shape",
+        "hog"
+      ]
+    }
+  },
+  "robustness": [
+    "darker x0.6",
+    "darker x0.35",
+    "blur 5",
+    "blur 11"
+  ],
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42,
+    "by_group": true
+  },
+  "seed": 42,
+  "device": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11",
+  "python": "3.13.2",
+  "opencv": "4.14.0",
+  "date": "2026-12-21"
+}

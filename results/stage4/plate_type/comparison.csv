@@ -1,0 +1,7 @@
+method,settings,plates,accuracy,macro_f1,macro_f1_ci_low,macro_f1_ci_high,macro_f1_4,macro_f1_4_ci_low,macro_f1_4_ci_high,ms_per_plate,device
+baseline: colour + linear SVM,"svm_linear, C=0.1, features=colour",772,0.8925,0.7803,0.7323,0.9013,0.8931,0.8641,0.9182,0.302,"Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11"
+improved: all features + chosen classifier,"svm_rbf, C=10.0, features=colour+shape+hog+lbp",772,0.9663,0.7701,0.753,0.9762,0.9705,0.9541,0.9852,3.45,"Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11"
+improved without colour,"svm_rbf, C=10.0, features=shape+hog+lbp",772,0.9391,0.7265,0.6875,0.9344,0.9151,0.8703,0.953,3.475,"Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11"
+improved without shape,"svm_rbf, C=10.0, features=colour+hog+lbp",772,0.9663,0.7713,0.7547,0.9779,0.9719,0.9557,0.9859,3.473,"Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11"
+improved without hog,"svm_rbf, C=10.0, features=colour+shape+lbp",772,0.9585,0.7677,0.7515,0.9719,0.9655,0.9462,0.9809,1.036,"Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11"
+improved without lbp,"svm_rbf, C=10.0, features=colour+shape+hog",772,0.9598,0.7647,0.7452,0.9723,0.9636,0.9442,0.9801,3.002,"Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11"

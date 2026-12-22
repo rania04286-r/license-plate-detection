@@ -1,0 +1,4 @@
+,tune_located,fit_seconds
+logistic C=0.1,0.7751,3.8
+forest,0.838,90.7
+boosting,0.8768,63.5

@@ -1,0 +1,72 @@
+{
+  "experiment": "working size and contrast of the prepared picture, one change per run",
+  "runs": [
+    {
+      "name": "640 equalise",
+      "work_side": 640,
+      "contrast": "equalise"
+    },
+    {
+      "name": "800 equalise",
+      "work_side": 800,
+      "contrast": "equalise"
+    },
+    {
+      "name": "1024 equalise",
+      "work_side": 1024,
+      "contrast": "equalise"
+    },
+    {
+      "name": "640 clahe",
+      "work_side": 640,
+      "contrast": "clahe"
+    },
+    {
+      "name": "800 clahe",
+      "work_side": 800,
+      "contrast": "clahe"
+    },
+    {
+      "name": "1024 clahe",
+      "work_side": 1024,
+      "contrast": "clahe"
+    }
+  ],
+  "baseline_run": "640 equalise",
+  "scale_factor": 1.2,
+  "min_neighbors": 5,
+  "thresholds_chosen_on_tune": {
+    "640 equalise": 1.845402717590332,
+    "800 equalise": 1.885464072227478,
+    "1024 equalise": 2.3641276955604553,
+    "640 clahe": 2.4234718829393387,
+    "800 clahe": 2.354084998369217,
+    "1024 clahe": 2.4721656441688538
+  },
+  "clahe_clip": 2.0,
+  "clahe_grid": 8,
+  "candidate_min_neighbors": 1,
+  "candidate_score_threshold": null,
+  "nms_iou": 0.3,
+  "iou_threshold": 0.5,
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42,
+    "level": 0.95,
+    "by_group": true
+  },
+  "tune_images": 400,
+  "tune_seed": 42,
+  "hold_images": 774,
+  "hold_plates": 815,
+  "hold_evaluations": 12,
+  "baseline_f1_notebook_04": 0.5508,
+  "baseline_f1_here": 0.5508,
+  "images_with_a_plate_found_only_at_1024": 78,
+  "images_with_a_plate_found_only_at_640": 165,
+  "machine": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "python": "3.13.2",
+  "opencv": "4.14.0",
+  "date": "2026-12-19"
+}

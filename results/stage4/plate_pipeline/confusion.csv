@@ -1,0 +1,6 @@
+row_0,car,motorbike,military,diplomatic,foreign,no plate found
+car,375,1,0,0,3,0
+motorbike,0,164,0,0,0,0
+military,2,0,55,0,10,0
+diplomatic,5,0,0,0,5,0
+foreign,22,1,5,0,124,0

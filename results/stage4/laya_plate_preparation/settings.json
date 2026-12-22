@@ -1,0 +1,55 @@
+{
+  "experiment": "plate preparation before classification: margin around the box and contrast of the grey texture features",
+  "margins": [
+    0.0,
+    0.05,
+    0.15,
+    0.3
+  ],
+  "contrasts": [
+    "none",
+    "equalise",
+    "clahe"
+  ],
+  "default": {
+    "margin": 0.05,
+    "contrast": "equalise"
+  },
+  "fixed": {
+    "features": [
+      "colour",
+      "shape",
+      "hog",
+      "lbp"
+    ],
+    "classifier": "svm_rbf",
+    "C": 10.0,
+    "scores_on_tune": {
+      "svm_rbf C=0.1": 0.9169,
+      "svm_rbf C=1.0": 0.9738,
+      "svm_rbf C=10.0": 0.9757,
+      "forest": 0.9585
+    },
+    "crop_size": [
+      96,
+      48
+    ],
+    "class_weight": "balanced"
+  },
+  "background_check": "plate replaced by grey, 30% margin kept, equalise",
+  "plates": {
+    "train": 7005,
+    "tune": 747,
+    "hold": 772
+  },
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42,
+    "by_group": true
+  },
+  "seed": 42,
+  "device": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel, Windows 11",
+  "python": "3.13.2",
+  "opencv": "4.14.0",
+  "date": "2026-12-21"
+}
