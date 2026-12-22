@@ -1,0 +1,6 @@
+label,train,tune,hold,groups_in_hold
+car,3418,367,379,319
+motorbike,1870,206,164,154
+military,356,36,67,12
+diplomatic,55,0,10,2
+foreign,1306,138,152,138

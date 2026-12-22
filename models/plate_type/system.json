@@ -1,0 +1,18 @@
+{
+  "sides": [
+    640,
+    1280
+  ],
+  "scale_factor": 1.2,
+  "min_neighbors": 1,
+  "red_areas": true,
+  "plate_scorer": "boosting",
+  "type_classifier": "retrained with shifted boxes",
+  "classes": {
+    "car": "Vietnamese one-row (long) plate",
+    "motorbike": "Vietnamese two-row plate",
+    "military": "Vietnamese red military plate",
+    "diplomatic": "Vietnamese diplomatic plate (very few examples, rarely predicted)",
+    "foreign": "any plate that is not Vietnamese"
+  }
+}

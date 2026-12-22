@@ -1,0 +1,13 @@
+from,to,view,change,ci_low,ci_high,excludes_zero
+Stage 3 detector (baseline),new system,5 classes,0.1502,0.102,0.2135,True
+Stage 3 detector (baseline),new system,4 classes,0.1894,0.1337,0.2443,True
+Stage 3 + box re-check v2,new system,5 classes,0.1646,0.1263,0.2274,True
+Stage 3 + box re-check v2,new system,4 classes,0.2072,0.1575,0.2527,True
+"ablation: new finder, 640 only",new system,5 classes,0.0109,-0.0018,0.0261,False
+"ablation: new finder, 640 only",new system,4 classes,0.0129,-0.0033,0.0302,False
+ablation: without red areas,new system,5 classes,0.0201,-0.0077,0.0478,False
+ablation: without red areas,new system,4 classes,0.0253,-0.0101,0.0604,False
+"ablation: new finder, other classifier",new system,5 classes,0.0103,-0.0023,0.0254,False
+"ablation: new finder, other classifier",new system,4 classes,0.0132,-0.0029,0.0292,False
+new system,annotated box (upper limit),5 classes,0.0436,0.0173,0.073,True
+new system,annotated box (upper limit),4 classes,0.0572,0.0279,0.0862,True

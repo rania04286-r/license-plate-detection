@@ -1,0 +1,6 @@
+condition,macro_f1,accuracy,change
+original,0.7701,0.9663,0.0
+darker x0.6,0.7669,0.9637,-0.0032
+darker x0.35,0.7283,0.9326,-0.0418
+blur 5,0.6907,0.8472,-0.0794
+blur 11,0.4465,0.5,-0.3236
