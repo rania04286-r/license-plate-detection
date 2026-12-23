@@ -1,0 +1,9 @@
+condition,classes,macro_f1_change,ci_low,ci_high,excludes_zero
+blur_5,5_classes,-0.0863,-0.1359,-0.0582,True
+blur_5,4_classes,-0.1092,-0.1505,-0.0748,True
+blur_11,5_classes,-0.3275,-0.4446,-0.2887,True
+blur_11,4_classes,-0.413,-0.4709,-0.3685,True
+dim_06,5_classes,-0.0163,-0.0355,-0.0014,True
+dim_06,4_classes,-0.0197,-0.0442,0.0002,False
+dim_035,5_classes,-0.063,-0.1032,-0.0344,True
+dim_035,4_classes,-0.0781,-0.1202,-0.046,True
