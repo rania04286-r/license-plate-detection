@@ -1,0 +1,5 @@
+Method,Reference,Classes,Macro F1 Change,CI Lower,CI Upper,Excludes Zero,Resamples,Seed
+640,full,5,-0.0109,-0.0261,0.0018,False,1000,42
+640,full,4,-0.0129,-0.0302,0.0033,False,1000,42
+fast,full,5,-0.0095,-0.0217,0.0017,False,1000,42
+fast,full,4,-0.0112,-0.0262,0.0021,False,1000,42
