@@ -109,3 +109,52 @@ class Pipeline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+def test_transform_applied_before_finder(monkeypatch):
+    import numpy as np
+    import pandas as pd
+    import plate_pipeline as pp
+    import plate_type as pt
+
+    original = np.full((40, 80, 3), 200, dtype=np.uint8)
+    seen = []
+
+    def fake_read_image(by_image, image_id, data_dir):
+        return original.copy()
+
+    def fake_finder(image):
+        seen.append(image.copy())
+        return []
+
+    def darken(image):
+        return (image * 0.5).astype(np.uint8)
+
+    monkeypatch.setattr(pt, "read_image", fake_read_image)
+
+    manifest = pd.DataFrame([{
+        "image": "example.jpg",
+        "boxes": "[]"
+    }])
+
+    rows = pd.DataFrame([{
+        "image": "example.jpg",
+        "group": 1,
+        "split": "val",
+        "label": "car"
+    }])
+
+    result = pp.run_pipeline_models(
+        rows,
+        manifest,
+        data_dir="unused",
+        detector=fake_finder,
+        models={"dummy": object()},
+        transform=darken
+    )
+
+    assert len(seen) == 1
+    assert np.all(seen[0] == 100)
+    assert result["dummy"].iloc[0]["predicted"] == pp.NO_PLATE
+    assert np.all(original == 200)
