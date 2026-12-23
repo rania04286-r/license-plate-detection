@@ -1,105 +1,129 @@
-% body.tex -- Stage 3 progress report body.
+\section{Changes since Stage 3}
+\label{sec:changes}
 
-\section{Progress and changes since Stage 2}
-\label{sec:progress}
+{\sloppy Our instructor asked us to extend the project, because finding plates alone solves no practical problem. The system now also names the \emph{type} of each plate: \emph{car} (one long row), \emph{motorbike} (two rows), \emph{military} (red), \emph{diplomatic} or \emph{foreign} (not Vietnamese). A gate camera could use the type to route vehicles. Code and results: \url{https://github.com/rania04286-r/license-plate-detection} (Stage 3 is the tag \texttt{stage3}).\par}
 
-{\sloppy We have audited and partitioned the data, trained the baseline and evaluated it on validation images. Code, models and results are in \url{https://github.com/rania04286-r/license-plate-detection}. The test partition is untouched, and our evaluation module refuses to load it before Stage 5.\par}
+The annotations of the dataset hold a single class, so the five types come from the file name prefixes (for example \texttt{quandoi} for military). Each photo is scored on its largest plate; 96.6\% of the photos have only one. The partitions are those of Stage 3: 747 tuning photos and 772 hold-out photos (379 car, 164 motorbike, 67 military, 152 foreign and only 10 diplomatic, from two source groups). Every result is on the hold-out half; the test partition is untouched and the code refuses to load it before Stage 5. A plate is \emph{located} when the chosen box has an IoU of at least 0.5 with the annotated plate. We report the share located, accuracy, and macro $F_1$ over five types and over four (diplomatic left out, because ten plates in two groups cannot support a score). Intervals are 95\% bootstrap intervals over whole groups (1,000 resamples, seed 42), and a ``change'' is a paired difference on the same photos.
 
-We received no written feedback on the proposal, so we list our own changes. Stage 3 differs from it in four ways. The partition sizes changed (Table~\ref{tab:split}): the same 8,353 groups were numbered differently on a re-run, so the random split differed. Forty-eight boxes stick out of their image by one pixel, which the proposal missed, and we clipped them. The baseline has two cascades, not one (Section~\ref{sec:baseline}). And we timed it on a laptop; we will repeat the timing on Colab, the device named in Stage 2.
+\section{The system}
+\label{sec:system}
 
-\section{Data and partition}
-\label{sec:data}
+\textbf{Baseline.} The Stage 3 detector (two LBP cascades~\cite{viola2001rapid,ojala2002multiresolution} at a longer side of 640 pixels, \texttt{minNeighbors} 5) gives its highest-scoring box, and a classifier names the type. Photos without a box count as wrong.
 
-All 10,125 images open, all have annotations, and all 10,637 boxes (one class) are valid once the 48 are clipped; nothing was excluded. Longer sides run from 100 to 5,568 pixels, 73\% of the images are 472 by 303, and the median plate covers 2.3\% of its image. About 4,900 file names start with CarLongPlate (mostly gate frames) and 2,700 with xemay (mostly motorbikes), so we also report by family.
+\textbf{Plate finder.} Three changes were made after looking at where the baseline fails. (1) The cascades also run at 1,280 pixels with \texttt{minNeighbors} 1, because 48\% of the military training plates are smaller than the cascade window at 640 (6\% at 1,280). (2) A colour search proposes red areas of plate shape, because military plates are white characters on red and the cascades were trained on grey images of mostly white plates. (3) A \emph{plate scorer}, a gradient-boosting model, scores every candidate from 875 numbers (colour 35, shape 2, HOG~\cite{dalal2005histograms} 756, LBP 80 and the box position 2) and the best box is kept. It is trained on 4,523 plate boxes and 23,341 background boxes from 1,255 train photos. On the tuning half, boosting beat a random forest and logistic regression (top box on the plate in 0.877, 0.838 and 0.775 of the photos) and the red areas were kept (military 0.639 to 0.833).
 
-\begin{table}[!htb]
-    \centering
-    \caption{Partitions, with the proposal's Table~1 for comparison. Validation is split by group into a tuning half (750 images) and a hold-out half (774 images, 815 plates).}
-    \label{tab:split}
-    \small
-    \begin{tabularx}{\textwidth}{@{}lrrrX@{}}
-        \toprule
-        Partition & Images & Groups & Plates & Stage 2 images / plates \\
-        \midrule
-        Train      & 7,009 & 5,847 & 7,339 & 7,049 / 7,402 \\
-        Validation & 1,524 & 1,253 & 1,607 & 1,492 / 1,587 \\
-        Test       & 1,592 & 1,253 & 1,691 & 1,584 / 1,648 \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+\textbf{Type classifier.} A support vector machine with an RBF kernel (C = 10, chosen on the tuning half) reads the same four feature groups from a 96 by 48 crop with a 5\% margin. It is trained on the annotated train plates plus one shifted copy of each, shifted like the finder's own boxes, so that it also sees imperfect boxes (tuning macro $F_1$ 0.921 instead of 0.902).
 
-To keep look-alike images together, we fingerprint every image and its mirror with a 64-bit difference hash, link images within three bits, and also link the file names of 482 augmented copies of 127 source photographs. This gives 8,353 groups (946 with two or more images), and GroupShuffleSplit (seed 42) sends whole groups to train, validation or test (Table~\ref{tab:split}). Roboflow's own split would leak: 255 of its 1,020 test images have a twin in train or validation, against none in ours. Nine automatic checks on the manifest (\texttt{results/manifest.csv}) pass. One limitation remains: 536 of our 1,592 test images have a training or validation picture within four to six fingerprint bits (same cameras, different photographs), so scores may be somewhat optimistic.
-
-
-\section{Baseline}
-\label{sec:baseline}
-
-\textbf{Preprocessing.} Images are converted to greyscale, resized to a longer side of 640 pixels and contrast-equalised, so that one window size fits plates of similar real size and brightness differences between cameras shrink.
-
-\textbf{Detector.} The baseline is a cascade of boosted classifiers on LBP features \cite{viola2001rapid,ojala2002multiresolution}, run with OpenCV \cite{bradski2000opencv}. A window slides over the image at several scales and must pass a chain of stages, most windows failing an early one, which makes the search fast. A box survives if \texttt{minNeighbors} neighbouring windows also fire; non-maximum suppression (NMS, IoU 0.3) and a score threshold remove overlaps and weak boxes.
-
-\textbf{Two cascades.} Plate width-to-height ratios have a median of 2.19 and run from 1.11 to 4.17 (5th to 95th percentile), so we train a wide cascade (window 52 by 16 pixels, ratios 2.2 to 7.0) and a square one (32 by 24, ratios 0.7 to 2.2), which cover all but 29 plates (0.3\%). Positives are training plates resized to the window (3,538 wide, 3,509 square); negatives are 4,865 background patches. We used \texttt{opencv\_traincascade} (3.4.20, built on Colab; our code writes the sample files) with 1,800 positives and 2,700 negatives per stage, hit rate 0.995, false-alarm rate 0.5 and at most 14 stages. The wide cascade stopped at 11 stages, the square one used 14.
-
-\textbf{Settings.} We compared scale factors 1.1 and 1.2 with \texttt{minNeighbors} 2, 3 and 5 on 400 tuning images ($F_1$ 0.510 to 0.575) and chose 1.2, 5 and a score threshold of 1.845, applied unchanged to the hold-out half.
-
-\section{Initial results}
+\section{Results}
 \label{sec:results}
 
-A detection is correct when its intersection over union (IoU) with an unmatched reference box is at least 0.5. The main metric is $F_1 = 2PR/(P+R)$ for precision $P$ and recall $R$, with 95\% bootstrap intervals over whole groups (1,000 resamples, seed 42). Table~\ref{tab:results} covers the 774 hold-out images, which hold 815 plates.
-
 \begin{table}[htbp]
     \centering
-    \caption{Hold-out results. AP is average precision; times are mean milliseconds per image on a Windows 11 laptop (Intel 13th-generation CPU, Python 3.13.3, OpenCV 4.14.0). The second row is Section~\ref{sec:recheck}, with the whole pipeline timed.}
+    \caption{Hold-out results on 772 photos, seed 42. Located is the share of photos whose box is on the plate; intervals are for macro $F_1$. Times are mean milliseconds per photo on one Windows 11 laptop (Intel Core, Python 3.13.2, OpenCV 4.14.0).}
     \label{tab:results}
     \small
-    \begin{tabularx}{\textwidth}{@{}Xrrcrcr@{}}
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xrrccr@{}}
         \toprule
-        Method & $P$ & $R$ & $F_1$ (95\% CI) & AP & TP/FP/FN & ms \\
+        Method & Located & Acc. & Macro $F_1$, 5 types & Macro $F_1$, 4 types & ms \\
         \midrule
-        Baseline & 0.540 & 0.562 & 0.551 (0.507--0.594) & 0.443 & 458/390/357 & 12.5 \\
-        Baseline + re-check & 0.666 & 0.686 & 0.676 (0.636--0.719) & 0.664 & 559/280/256 & 33.4 \\
+        Stage 3 detector                                        & 0.633 & 0.802 & 0.582 [0.538, 0.762] & 0.731 [0.677, 0.782] & 33.8 \\
+        Stage 3 + box re-check                                  & 0.750 & 0.799 & 0.568 [0.532, 0.734] & 0.713 [0.666, 0.758] & 51.2 \\
+        \textbf{New system}                                        & 0.878 & 0.930 & 0.732 [0.705, 0.932] & 0.921 [0.890, 0.950] & 282.1 \\
+        New finder, 640 px only                                  & 0.865 & 0.922 & 0.721 [0.691, 0.920] & 0.908 [0.870, 0.940] & 123.7 \\
+        New finder, no red areas                                 & 0.868 & 0.920 & 0.712 [0.675, 0.918] & 0.895 [0.848, 0.938] & 237.0 \\
+        New finder, exact-box classifier                      & 0.878 & 0.918 & 0.722 [0.698, 0.921] & 0.907 [0.879, 0.933] & 279.2 \\
+        Annotated box (upper limit)                              & 1.000 & 0.970 & 0.776 [0.761, 0.982] & 0.978 [0.961, 0.989] & 1.8 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-The baseline finds 458 of the 815 plates. Of its 390 false alarms, 163 overlap a plate with an IoU between 0.1 and 0.5, 227 sit on background and none is a duplicate. Recall is 0.653 for 369 square plates but 0.488 for 443 wide ones, and 95 of the 812 plates that fit a window (11.7\%) are smaller than it after resizing. $F_1$ is 0.957 on xemay (149 images), 0.594 on CarLongPlateGen (311) and 0.26 to 0.50 on the other 314 (small samples, wide intervals). The image-level interval in \texttt{results\_table.csv} (0.515--0.585) is narrower; we use the group-level one.
+\textbf{Improved system against the baseline.} The new system raises macro $F_1$ by 0.150 over five types (interval 0.102 to 0.214) and by 0.189 over four (0.134 to 0.244), and the share located from 0.633 to 0.878, which meets the Stage 2 criterion of a gain of at least 0.10 with an interval above zero. The old box re-check alone does not help: it locates more plates (0.750) but names them worse (accuracy 0.871 when located, against 0.941), which fits badly framed boxes and a classifier trained on exact ones; the shifted copies fix this (0.959).
 
-Figure~\ref{fig:examples} shows typical cases. The failures in the bottom row are boxes that cover only the middle of a plate, one on a date stamp and one on a speed bump; the narrow boxes suggest that the window locks onto the characters rather than the plate frame.
+\textbf{Controlled comparisons of the finder.} Each row of Table~\ref{tab:results} below the new system changes one thing. None of the three changes is significant alone: the 640-pixel finder loses 0.011 of macro $F_1$ over five types (interval $-$0.002 to 0.026), leaving out the red areas 0.020 ($-$0.008 to 0.048) and the other classifier 0.010 ($-$0.002 to 0.025). The red areas matter where they should: military plates located 0.806 with them, 0.687 without. The 640-pixel finder is 2.3 times faster.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.65\textwidth]{examples.png}
-    \caption{Baseline on hold-out images (green: reference, red: detection). Top: correct detections. Bottom: a box covering half a plate, a box on a date stamp and a box on a speed bump.}
-    \label{fig:examples}
-\end{figure}
-
-\section{A first check of the box re-check}
-\label{sec:recheck}
-
-We also ran a first check of the improvement from Stage 2. The cascade runs loosely (\texttt{minNeighbors} 1), and each proposed box is cut out with a 15\% margin and resized to 64 by 32 pixels, giving 841 numbers: HOG \cite{dalal2005histograms} (756), LBP histograms (80) and five shape values. A logistic regression re-scores the box and a ridge regression moves its edges \cite{pedregosa2011scikit}, trained on 12,886 boxes from 1,000 training photographs; the threshold (0.664) came from the tuning half.
-
-On the hold-out images $F_1$ rises from 0.551 to 0.676, a gain of 0.125 (95\% paired interval 0.086 to 0.166). This meets the Stage 2 criterion (at least 0.10, interval above zero). The loose cascade covers 69.5\% of the plates and the re-check reaches 68.6\%, so recall is near the cascade's ceiling. The whole pipeline takes 33.4 ms (21.2 for the cascade, 12.2 for the re-check). However, 165 of the 774 images got worse, against 168 with a plate recovered and 179 with wrong boxes removed; the groups overlap. This is one development run, not the Stage 4 result.
-
-\section{Plan for Stage 4 and reproducibility}
-\label{sec:plan}
-
-Stage 4 needs the improved method, one ablation, two robustness checks and five failure cases on the same validation partition, with settings and seeds recorded. Table~\ref{tab:plan} follows the Stage 2 allocation, and each run changes one thing.
+\textbf{Ablation of the plate scorer.} To see which feature groups the scorer needs, we trained it six times on the same 1,255 photos with the same boosting model, leaving out one group each time, with the same candidates and the saved type classifier. Our rule, fixed before looking, was that a group is needed when its paired interval lies entirely below zero. In Table~\ref{tab:scorer}, HOG matters most: without it the share of photos with the top box on the plate falls by 0.075 (interval $-$0.103 to $-$0.046). Shape and LBP cost a little (0.025 and 0.021); colour and box position are not shown to matter. Retraining the full scorer lands 0.005 from the saved one, so differences below 0.01 are noise. No group changes macro $F_1$ beyond what chance explains, even HOG: a slightly off box is often good enough to name the type, which fits the finding in Section~\ref{sec:limits} that the classifier partly reads the scene.
 
 \begin{table}[htbp]
     \centering
-    \caption{Stage 4 experiments.}
-    \label{tab:plan}
-    \small
-    \begin{tabularx}{\textwidth}{@{}lXX@{}}
+    \caption{Plate scorer ablation on the 772 hold-out photos, one feature group left out at a time. Located is the share of photos whose top box is on the plate. Changes are paired differences from the full scorer with 95\% group bootstrap intervals.}
+    \label{tab:scorer}
+    \footnotesize
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xrcrc@{}}
         \toprule
-        Member & Change between runs & Expectation \\
+        Scorer & Located & Change in located & $F_1$ (4) & Change in $F_1$ (4) \\
         \midrule
-        Alma  & NMS IoU 0.2 to 0.5; threshold grid & Small: no duplicate false alarms \\
-        Laya  & Working size 640, 800, 1,024; CLAHE & More recall for the 95 small plates; slower \\
-        Rania & Drop HOG, LBP, shape or refinement; 3 seeds & Which part gives the gain \\
-        Asmaa & Dimmer images; blur; five failure cases & Where the method breaks \\
+        Full                & 0.873 &                              & 0.914 &                             \\
+        No colour           & 0.859 & $-0.014\ [-0.035, 0.004]$    & 0.901 & $-0.013\ [-0.053, 0.021]$   \\
+        No shape            & 0.848 & $-0.025\ [-0.043, -0.008]$   & 0.914 & $0.001\ [-0.016, 0.019]$    \\
+        No HOG              & 0.798 & $-0.075\ [-0.103, -0.046]$   & 0.901 & $-0.013\ [-0.051, 0.022]$   \\
+        No LBP              & 0.852 & $-0.021\ [-0.037, -0.005]$   & 0.922 & $0.008\ [-0.006, 0.021]$    \\
+        No box position     & 0.863 & $-0.010\ [-0.025, 0.004]$    & 0.915 & $0.001\ [-0.025, 0.024]$    \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-The README gives the notebook order, \texttt{environment.txt} the package versions, and \texttt{python -m unittest discover tests} runs 74 tests, 36 added by Alma, Laya and Asmaa. The submitted version is tagged \texttt{stage3}. We use the Roboflow dataset \cite{roboflow2022plates} (CC BY 4.0), OpenCV and scikit-learn, and no pretrained models. Claude assisted in the development of the code.
+\textbf{Robustness.} We degraded every hold-out photo before the finder saw it: Gaussian blur with kernels of 5 and 11 pixels and dimming to 0.6 and 0.35 of the brightness (Table~\ref{tab:robust}). Dimming costs little (0.016 of macro $F_1$ at 0.6). Blur is far worse: with kernel 11 accuracy falls from 0.930 to 0.453 although the box is still on the plate in 0.779 of the photos (0.878 before), so most of the loss comes after the plate is found. Every change is significant except dimming to 0.6 over four types, whose interval only just reaches zero.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Robustness of the full system on the 772 hold-out photos. Change is the paired difference in macro $F_1$ from the clean run, with its 95\% group bootstrap interval.}
+    \label{tab:robust}
+    \footnotesize
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xrrrcrc@{}}
+        \toprule
+        Condition & Located & Acc. & $F_1$ (5) & Change (5 types) & $F_1$ (4) & Change (4 types) \\
+        \midrule
+        Clean                      & 0.878 & 0.930 & 0.732 & \multicolumn{1}{c}{} & 0.921 & \multicolumn{1}{c}{} \\
+        Blur, kernel 5             & 0.848 & 0.797 & 0.646 & $-0.086\ [-0.136, -0.058]$ & 0.811 & $-0.109\ [-0.151, -0.075]$ \\
+        Blur, kernel 11            & 0.779 & 0.453 & 0.405 & $-0.328\ [-0.445, -0.289]$ & 0.508 & $-0.413\ [-0.471, -0.369]$ \\
+        Dimmed to 0.6              & 0.856 & 0.917 & 0.716 & $-0.016\ [-0.036, -0.001]$ & 0.901 & $-0.020\ [-0.044, 0.000]$ \\
+        Dimmed to 0.35             & 0.852 & 0.872 & 0.669 & $-0.063\ [-0.103, -0.034]$ & 0.842 & $-0.078\ [-0.120, -0.046]$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\textbf{Failure cases.} Of the 772 photos, 54 get a wrong type: in 26 the box is not on the plate, in 28 the plate is found but mistyped. All 10 diplomatic photos fail, as do 28 of 152 foreign, 12 of 67 military and 4 of 379 car photos. The 62 augmented copies (rotated, cropped, bordered or dimmed) fail in 31\% of cases against 4.9\% of the 710 plain photos. Table~\ref{tab:failures} lists five cases (pictures in \texttt{results/stage4/asmaa\_full\_system}); cases 1, 2 and 5 are copies of two diplomatic photos, so they show a limit of the data as much as of the method.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Five hold-out failure cases; IoU is the overlap of the chosen box with the annotated plate.}
+    \label{tab:failures}
+    \footnotesize
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}cl>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}@{}}
+        \toprule
+        & True type, typed as & What went wrong & Realistic improvement \\
+        \midrule
+        1 & Diplomatic, car   & Rotated copy; box on the grille (IoU 0.04) & Rotated copies in training \\
+        2 & Diplomatic, car   & Cropped copy; box on the grille (IoU 0.00) & Partly visible plates \\
+        3 & Foreign, car      & Small plate like a car plate (IoU 0.63) & More foreign plates \\
+        4 & Foreign, military & Red plate, read as military (IoU 0.71) & Layout cues beside colour \\
+        5 & Diplomatic, car   & Stretched border, small plate (IoU 0.61) & Tighter crop, more plates \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\textbf{A faster finder.} FastFinder runs the 640-pixel cascades and red areas first and adds the 1,280-pixel scan only when the best box scores below 0.50, the lowest of ten tuning values that lost under 0.005 of the located share. On the hold-out half 35 of 772 photos needed the second scan; accuracy was 0.924 against 0.930 and macro $F_1$ fell by 0.009 over five types (interval $-$0.002 to 0.022) and 0.011 over four ($-$0.002 to 0.026), both within chance. Its predictions and times come from a separate server run imported into notebook 16, where the mean time fell from 463 to 136 ms (3.4 times); the full system took 282 ms in Table~\ref{tab:results}, so only the ratio counts. The saved program still runs both scans.
+
+\textbf{A correction to Stage 3.} Stage 3 put a candidate recall of 0.6945 near the cascades' ceiling, but it counted only boxes surviving suppression at \texttt{minNeighbors} 5. With the looser new setting a candidate lies on the plate in 0.944 of the tuning photos, so the cascades were not the limit.
+
+\section{Limitations and what could be done}
+\label{sec:limits}
+
+\textbf{Labels, scene and few diplomatic plates.} The five types come from file name prefixes and were not checked plate by plate. With the plate replaced by grey and only its surroundings kept, a classifier trained the same way still reaches accuracy 0.904 and macro $F_1$ 0.829 over four types, against 0.971 with the plate (notebook 12), so part of the score is background (the car, the road, the source of the photo). The hold-out half has only 10 diplomatic plates, from two groups, and the tuning half none; all ten are missed, so the five-type interval is wide; trust the four-type score.
+
+\textbf{Hold-out use and devices.} Notebooks 11 to 16 and an earlier detection-only line of work that we set aside scored the hold-out half repeatedly (13 preparations, seven systems, seven scorers and three finders in notebooks 12, 13, 15 and 16), so its numbers are somewhat optimistic; for this reason we did not adopt the best preparation found there (+0.014). The test half is untouched. The times in Table~\ref{tab:results} come from one laptop; other runs were timed on other computers (the full system took 181 ms longer on the server CPU of notebook 16), so only times measured together are comparable.
+
+\textbf{What could be done.} The scorer saw 1,255 of the 7,005 train photos; training it on all of them comes first.
+
+\section{Reproducibility and contributions}
+\label{sec:repro}
+
+\textbf{Running it.} Each folder under \texttt{results/stage4} has a \texttt{settings.json} with settings, seed (42), device and versions of Python and OpenCV~\cite{bradski2000opencv}. Notebooks 11 to 15 run in order on a laptop; notebook 16 was run on Colab from the recorded predictions and times. The trained system is in \texttt{models/plate\_type/} and \texttt{python scripts/run\_tests.py} runs 172 tests, none failing.
+
+\textbf{Who did what.} Laya the finder, classifier and pipeline (notebooks 11 to 13), Asmaa robustness and failures (14), Rania the scorer ablation (15) and Alma the faster finder (16). \textbf{Reused material.} Our own Stage 3 code and the team's earlier Drive notebook (cascades, evaluation, box re-check, duplicate grouping). The dataset is from Roboflow Universe~\cite{roboflow2022plates}; tools are OpenCV and scikit-learn~\cite{pedregosa2011scikit}.
+
+Claude assisted in the development of the code.
