@@ -1,0 +1,56 @@
+{
+    "student": "Alma Ahmad Ali Al-Omari",
+    "student_id": "0226424",
+    "experiment": "Adaptive FastFinder",
+    "stage": 4,
+    "method": {
+        "first_stage": "640 cascades + red areas",
+        "second_stage": "1280 cascades",
+        "strategy": "Confidence-based early exit",
+        "scorer": "HistGradientBoostingClassifier",
+        "classifier": "Pipeline"
+    },
+    "threshold_selection": {
+        "grid": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+        ],
+        "selected_threshold": 0.5,
+        "maximum_allowed_loss": 0.005,
+        "selection_dataset": "tune",
+        "selection_rule": "Lowest acceptable threshold"
+    },
+    "dataset": {
+        "tune_images": 747,
+        "hold_images": 772,
+        "annotated_plates_hold": 815,
+        "test_used": false,
+        "overlapping_groups": 0
+    },
+    "evaluation": {
+        "iou_threshold": 0.5,
+        "bootstrap_resamples": 1000,
+        "confidence_level": 0.95,
+        "seed": 42,
+        "device": "CPU AMD EPYC 9V74 80-Core Processor",
+        "timing_source": "Recorded hold experiment",
+        "opencv_version": "4.14.0"
+    },
+    "performance": {
+        "full_mean_ms": 463.1087,
+        "fast_mean_ms": 136.2514,
+        "speedup": 3.3989,
+        "time_reduction_percent": 70.579,
+        "accuracy_change_pp": -0.6477,
+        "fallback_images": 35,
+        "early_exit_images": 737
+    }
+}
