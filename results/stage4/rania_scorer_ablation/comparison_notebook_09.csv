@@ -1,0 +1,6 @@
+group,"notebook 09, change in detection F1","here, change in share located","here, change in macro F1, 4 classes"
+colour,,-0.0142,-0.0133
+shape,-0.0188,-0.0246,0.0005
+HOG,-0.1336,-0.0751,-0.0129
+LBP,-0.0012,-0.0207,0.0077
+box position,,-0.0104,0.0008

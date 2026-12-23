@@ -1,0 +1,9 @@
+scorer,tune_located,change_vs_full
+full,0.8728,0.0
+no colour,0.8648,-0.008
+no shape,0.8661,-0.0067
+no HOG,0.7965,-0.0763
+no LBP,0.8728,0.0
+no box position,0.8661,-0.0067
+"full, second fit",0.8728,0.0
+saved system scorer,0.8768,0.004
