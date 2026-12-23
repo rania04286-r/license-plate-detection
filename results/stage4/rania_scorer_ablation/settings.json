@@ -1,0 +1,78 @@
+{
+  "experiment": "plate scorer ablation: one feature group left out at a time",
+  "scorer": "pf.make_scorer('boosting'), the same model for every row; only the columns it sees change",
+  "columns": {
+    "colour": [
+      0,
+      34
+    ],
+    "shape": [
+      35,
+      36
+    ],
+    "HOG": [
+      37,
+      792
+    ],
+    "LBP": [
+      793,
+      872
+    ],
+    "box position": [
+      873,
+      874
+    ]
+  },
+  "candidates": {
+    "cascade_sides": [
+      640,
+      1280
+    ],
+    "red_areas": true
+  },
+  "type_classifier": "saved system classifier (models/plate_type), the same for every row",
+  "train": {
+    "photos": 1255,
+    "plate_boxes": 4523,
+    "background_boxes": 23341
+  },
+  "fit_seconds": {
+    "full": 16.0,
+    "no colour": 15.5,
+    "no shape": 16.5,
+    "no HOG": 2.6,
+    "no LBP": 14.8,
+    "no box position": 16.4
+  },
+  "tune": {
+    "photos": 747,
+    "located": {
+      "full": 0.8728,
+      "no colour": 0.8648,
+      "no shape": 0.8661,
+      "no HOG": 0.7965,
+      "no LBP": 0.8728,
+      "no box position": 0.8661,
+      "full, second fit": 0.8728,
+      "saved system scorer": 0.8768
+    }
+  },
+  "hold": {
+    "photos": 772,
+    "measurements": 7,
+    "candidate_on_plate": 0.9482,
+    "ms_candidates_and_description": 274.94
+  },
+  "reading_rule": "needed when the paired interval of the change in share located is completely below zero",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42,
+    "by_group": true
+  },
+  "test_split": "not used",
+  "seed": 42,
+  "device": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",
+  "python": "3.13.3",
+  "opencv": "4.14.0",
+  "date": "2026-12-23"
+}

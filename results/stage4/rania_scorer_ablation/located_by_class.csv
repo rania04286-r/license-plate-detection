@@ -1,0 +1,6 @@
+,full,no colour,no shape,no HOG,no LBP,no box position,saved system scorer
+car,0.945,0.923,0.931,0.887,0.929,0.939,0.945
+motorbike,0.988,0.976,0.982,0.963,0.988,0.982,0.976
+military,0.776,0.746,0.746,0.731,0.776,0.776,0.806
+diplomatic,0.4,0.4,0.4,0.4,0.1,0.4,0.5
+foreign,0.645,0.651,0.572,0.454,0.599,0.612,0.664

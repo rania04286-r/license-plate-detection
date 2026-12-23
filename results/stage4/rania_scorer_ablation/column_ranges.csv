@@ -1,0 +1,6 @@
+group,first_column,last_column,columns
+colour,0,34,35
+shape,35,36,2
+HOG,37,792,756
+LBP,793,872,80
+box position,873,874,2

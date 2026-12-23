@@ -1,0 +1,19 @@
+scorer,view,change,ci_low,ci_high,excludes_zero
+no colour,share located,-0.0142,-0.0347,0.004,False
+no colour,"macro F1, 5 classes",-0.0105,-0.0449,0.0147,False
+no colour,"macro F1, 4 classes",-0.0133,-0.0534,0.0209,False
+no shape,share located,-0.0246,-0.0431,-0.0077,True
+no shape,"macro F1, 5 classes",0.0008,-0.0133,0.0154,False
+no shape,"macro F1, 4 classes",0.0005,-0.0161,0.0185,False
+no HOG,share located,-0.0751,-0.1033,-0.0462,True
+no HOG,"macro F1, 5 classes",-0.011,-0.0441,0.0153,False
+no HOG,"macro F1, 4 classes",-0.0129,-0.0509,0.0222,False
+no LBP,share located,-0.0207,-0.0371,-0.0048,True
+no LBP,"macro F1, 5 classes",0.0072,-0.0045,0.0192,False
+no LBP,"macro F1, 4 classes",0.0077,-0.0056,0.0214,False
+no box position,share located,-0.0104,-0.0254,0.004,False
+no box position,"macro F1, 5 classes",0.0006,-0.0221,0.0197,False
+no box position,"macro F1, 4 classes",0.0008,-0.0253,0.0243,False
+saved system scorer,share located,0.0052,-0.0077,0.0176,False
+saved system scorer,"macro F1, 5 classes",0.005,-0.0087,0.02,False
+saved system scorer,"macro F1, 4 classes",0.0067,-0.0087,0.0238,False

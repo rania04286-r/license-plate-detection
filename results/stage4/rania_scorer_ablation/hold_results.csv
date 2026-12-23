@@ -1,0 +1,8 @@
+scorer,plates,share_located,located_ci_low,located_ci_high,accuracy,macro_f1,macro_f1_ci_low,macro_f1_ci_high,macro_f1_4,macro_f1_4_ci_low,macro_f1_4_ci_high,ms_per_photo,ms_choosing_and_naming,device,seed
+full,772,0.8731,0.8429,0.9011,0.9288,0.7273,0.7014,0.9276,0.9139,0.8816,0.9415,318.99,44.05,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",42
+no colour,772,0.8588,0.8221,0.8899,0.9171,0.7168,0.6737,0.9204,0.9006,0.8414,0.9405,318.61,43.66,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",42
+no shape,772,0.8484,0.8118,0.8794,0.9301,0.728,0.6984,0.9284,0.9144,0.8779,0.9463,314.31,39.37,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",42
+no HOG,772,0.7979,0.7649,0.8262,0.9158,0.7163,0.6856,0.9103,0.901,0.8682,0.9263,319.78,44.84,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",42
+no LBP,772,0.8523,0.82,0.8807,0.9301,0.7344,0.7128,0.9321,0.9215,0.892,0.9463,289.84,14.89,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",42
+no box position,772,0.8627,0.8302,0.8906,0.9262,0.7278,0.7,0.9239,0.9147,0.8831,0.9366,281.11,6.17,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",42
+saved system scorer,772,0.8782,0.8479,0.9051,0.9301,0.7323,0.7053,0.9324,0.9206,0.89,0.95,281.05,6.11,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",42
