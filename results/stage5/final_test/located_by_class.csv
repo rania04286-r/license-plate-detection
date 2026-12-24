@@ -1,0 +1,6 @@
+true,Stage 3 detector (baseline),final system
+car,0.622,0.911
+motorbike,0.99,0.994
+military,0.049,0.869
+diplomatic,0.667,0.933
+foreign,0.314,0.572

@@ -1,0 +1,11 @@
+class,precision,recall,f1,plates,system
+car,0.9576,0.8554,0.9036,740,Stage 3 detector (baseline)
+motorbike,0.9957,0.9331,0.9634,493,Stage 3 detector (baseline)
+military,0.375,0.0984,0.1558,61,Stage 3 detector (baseline)
+diplomatic,0.0,0.0,0.0,15,Stage 3 detector (baseline)
+foreign,0.5831,0.8551,0.6934,283,Stage 3 detector (baseline)
+car,0.962,0.9919,0.9767,740,final system
+motorbike,0.9839,0.9939,0.9889,493,final system
+military,0.7429,0.8525,0.7939,61,final system
+diplomatic,0.0,0.0,0.0,15,final system
+foreign,0.9272,0.8551,0.8897,283,final system

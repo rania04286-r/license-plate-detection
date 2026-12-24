@@ -1,0 +1,7 @@
+measure,change,ci_low,ci_high,excludes_zero
+"macro F1, 5 classes",0.1866,0.1442,0.2335,True
+"macro F1, 4 classes",0.2342,0.1803,0.2778,True
+share located,0.2155,0.1823,0.2491,True
+accuracy,0.1112,0.0876,0.138,True
+located and right type,0.2249,0.1927,0.258,True
+box F1,0.2015,0.1703,0.2332,True
