@@ -1,0 +1,54 @@
+{
+  "part": "test",
+  "photos": 1592,
+  "groups": 1253,
+  "seed": 42,
+  "frozen_commit": "c61577b74d8e18a3b999cb22821041f17ceddfd0",
+  "freeze_tag": "stage5-freeze",
+  "final_system": {
+    "sides": [
+      640,
+      1280
+    ],
+    "scale_factor": 1.2,
+    "min_neighbors": 1,
+    "red_areas": true,
+    "plate_scorer": "boosting",
+    "type_classifier": "retrained with shifted boxes",
+    "classes": {
+      "car": "Vietnamese one-row (long) plate",
+      "motorbike": "Vietnamese two-row plate",
+      "military": "Vietnamese red military plate",
+      "diplomatic": "Vietnamese diplomatic plate (very few examples, rarely predicted)",
+      "foreign": "any plate that is not Vietnamese"
+    }
+  },
+  "baseline_detector": {
+    "scale_factor": 1.2,
+    "min_neighbors": 5,
+    "work_side": 640
+  },
+  "baseline_classifier": "notebook 11 classifier, trained on annotated train plates only",
+  "box_choice": "highest score after cleaning and NMS, no score threshold",
+  "located_if_iou_at_least": 0.5,
+  "box_scores": "one predicted box per photo, a hit when it overlaps an annotated plate with IoU of at least 0.5, precision over photos with a box, recall over all annotated plates in the photos",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42,
+    "level": 0.95,
+    "unit": "whole groups"
+  },
+  "sha256": {
+    "plate_scorer.joblib": "aaed14cc1b87cda9124de7cf937986f729887567a3ef51281fcc028467b34a67",
+    "type_classifier.joblib": "2d8fd932a3cc37495c2cd35417439a042e97c3ba34ba21f5ba4ccc5419f54714",
+    "system.json": "d11597998faa75c9c9fbc879c4d40f10e286ef70eac1cc85e59d4690bc801f54",
+    "baseline_classifier.joblib": "17d7bc7bef76ce0e8df20ae29d2cc45349aa2a72c3d47fd52d8d57b9905c4d16",
+    "cascade_wide.xml": "7ef840ea38c3f1538a3b18787bfc84aacd11ab995f3d5f2d7fc0804f08506fb5",
+    "cascade_square.xml": "293f07e3c57d6ced43169494d4349915015fa370d2b7b7dbc4412b67d66568ac",
+    "manifest.csv": "5e10078750feb91a53c83959b74d3792981f03bc814d9bb2b7f60ef0d23c1aa0"
+  },
+  "device": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows 11",
+  "python": "3.13.3",
+  "opencv": "4.14.0",
+  "date": "2026-12-24"
+}

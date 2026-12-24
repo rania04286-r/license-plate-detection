@@ -8,8 +8,8 @@
         \toprule
         System & Located & Acc. & Macro $F_1$, 5 types & Macro $F_1$, 4 types & Both right & ms \\
         \midrule
-        Baseline & pending & pending & pending & pending & pending & pending \\
-        Final system & pending & pending & pending & pending & pending & pending \\
+        Baseline & 0.659 & 0.842 & 0.543 [0.515, 0.678] & 0.682 [0.646, 0.722] & 0.629 & 19.8 \\
+        Final system & 0.875 & 0.954 & 0.730 [0.697, 0.914] & 0.917 [0.876, 0.946] & 0.854 & 128.9 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -24,8 +24,8 @@
         \toprule
         System & Precision & Recall & $F_1$ \\
         \midrule
-        Baseline & pending & pending & pending \\
-        Final system & pending & pending & pending \\
+        Baseline & 0.676 & 0.621 & 0.647 [0.606, 0.690] \\
+        Final system & 0.875 & 0.824 & 0.849 [0.826, 0.871] \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -40,12 +40,12 @@
         \toprule
         Measure & Change & 95\% interval \\
         \midrule
-        Macro $F_1$, 5 types & pending & pending \\
-        Macro $F_1$, 4 types & pending & pending \\
-        Share located & pending & pending \\
-        Box $F_1$ & pending & pending \\
-        Accuracy & pending & pending \\
-        Located and right type & pending & pending \\
+        Macro $F_1$, 5 types & 0.187 & [0.144, 0.234] \\
+        Macro $F_1$, 4 types & 0.234 & [0.180, 0.278] \\
+        Share located & 0.215 & [0.182, 0.249] \\
+        Box $F_1$ & 0.202 & [0.170, 0.233] \\
+        Accuracy & 0.111 & [0.088, 0.138] \\
+        Located and right type & 0.225 & [0.193, 0.258] \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -62,11 +62,11 @@
         \cmidrule(lr){4-5} \cmidrule(lr){6-7}
         Type & Plates & Located & Recall & $F_1$ & Recall & $F_1$ \\
         \midrule
-        Car & pending & pending & pending & pending & pending & pending \\
-        Motorbike & pending & pending & pending & pending & pending & pending \\
-        Military & pending & pending & pending & pending & pending & pending \\
-        Diplomatic & pending & pending & pending & pending & pending & pending \\
-        Foreign & pending & pending & pending & pending & pending & pending \\
+        Car & 740 & 0.911 & 0.992 & 0.977 & 0.855 & 0.904 \\
+        Motorbike & 493 & 0.994 & 0.994 & 0.989 & 0.933 & 0.963 \\
+        Military & 61 & 0.869 & 0.853 & 0.794 & 0.098 & 0.156 \\
+        Diplomatic & 15 & 0.933 & 0.000 & 0.000 & 0.000 & 0.000 \\
+        Foreign & 283 & 0.572 & 0.855 & 0.890 & 0.855 & 0.693 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -81,11 +81,11 @@
         \toprule
         True \textbackslash{} given & Car & Motorbike & Military & Diplomatic & Foreign & No plate \\
         \midrule
-        Car & pending & pending & pending & pending & pending & pending \\
-        Motorbike & pending & pending & pending & pending & pending & pending \\
-        Military & pending & pending & pending & pending & pending & pending \\
-        Diplomatic & pending & pending & pending & pending & pending & pending \\
-        Foreign & pending & pending & pending & pending & pending & pending \\
+        Car & 734 & 0 & 0 & 0 & 6 & 0 \\
+        Motorbike & 1 & 490 & 0 & 0 & 2 & 0 \\
+        Military & 4 & 0 & 52 & 0 & 5 & 0 \\
+        Diplomatic & 5 & 4 & 0 & 0 & 6 & 0 \\
+        Foreign & 19 & 4 & 18 & 0 & 242 & 0 \\
         \bottomrule
     \end{tabularx}
 \end{table}

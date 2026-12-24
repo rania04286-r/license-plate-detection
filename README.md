@@ -47,7 +47,7 @@ import predict_plate
 finder, classifier = predict_plate.load_system()
 ```
 
-A photo takes about 0.3 seconds on a laptop CPU.
+On the laptop of the final test run (Intel64 Family 6, Windows 11, Python 3.13.3) a photo took 0.13 seconds with the final system and 0.02 seconds with the baseline detector, mean of 1,592 photos. Other computers will differ.
 
 Example photos and the answers the system gives for them are in `samples`. This check needs no dataset:
 
@@ -109,6 +109,8 @@ The test photos are opened once, after the freeze. The script stops unless the g
 ```
 .\.venv\Scripts\python scripts\final_evaluation.py --part test --final
 ```
+
+That run was made once on 24 December 2026 at the commit tagged `stage5-freeze` (`c61577b`). Its files are in `results/stage5/final_test`, and `scripts/make_report_numbers.py` turns them into the numbers and tables of the report. Both systems together took about 0.15 seconds per photo there, and the script refuses a second run while `results/stage5/final_test/summary.csv` exists.
 
 ## Tests
 
