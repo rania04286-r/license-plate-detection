@@ -14,7 +14,7 @@ Team members: start with [TEAM_GUIDE.md](TEAM_GUIDE.md).
 | `notebooks` | Numbered notebooks. Numbers 06 and 10 are not used |
 | `colab` | The Google Colab notebook that trains the cascades |
 | `tests` | Automatic tests (`python -m unittest discover tests`) |
-| `scripts` | Environment record, number checks and archive builder |
+| `scripts` | Environment record, number checks, archive builder and the Stage 5 final evaluation |
 | `models` | Trained cascades, the re-check model and the plate type system (`models/plate_type`) |
 | `results` | Manifest and the evidence produced by the notebooks (`results/stage4` for Stage 4) |
 | `report` | The report (LaTeX source and PDF) |
@@ -73,9 +73,31 @@ Notebooks 11, 13, 14 and 15 need the plate type system; 12 and 13 retrain parts 
 
 Notebook 16 was run on Google Colab. It mounts Google Drive, clones this repository and imports the hold-out predictions and times that were recorded in a separate run (the `settings.json` says so), so it does not run as it stands on a laptop. Its code is `src/fast_finder.py`, which `predict_plate.py` does not use yet, and its tests run with all the others.
 
-The test split is locked in `src/plate_evalscnd.py` and `src/plate_type.py` and is not used before Stage 5.
+The test split is locked in `src/plate_evalscnd.py` and `src/plate_type.py`. Only `scripts/final_evaluation.py` opens it, once, after the freeze (see the next section).
 
 Every reported number can be traced to the notebooks, `results/manifest.csv` and the settings files in `results`.
+
+## Final evaluation (Stage 5)
+
+The final comparison runs the baseline (the Stage 3 detector with the notebook 11 classifier) and the final system on the same photos. It saves the results table, the paired changes with 95% intervals, the confusion matrices, the list of failures, example pictures and a record of the settings and file hashes.
+
+The baseline classifier is not stored by the notebooks, so it is rebuilt from the training photos with the notebook 11 recipe. It is saved only if its hold confusion matrix equals the one in `results/stage4/plate_type`:
+
+```
+.\.venv\Scripts\python scripts\build_baseline_classifier.py
+```
+
+A rehearsal on the validation halves (already used, so no test photo is opened) writes to `outputs\stage5_rehearsal`. On the hold half it also checks that every box and type equals the committed Stage 4 results:
+
+```
+.\.venv\Scripts\python scripts\final_evaluation.py --part hold
+```
+
+The test photos are opened once, after the freeze. The script stops unless the git tag `stage5-freeze` points at the current commit and `src` and `models` have no changes, and it refuses to run a second time. The results go to `results/stage5/final_test`:
+
+```
+.\.venv\Scripts\python scripts\final_evaluation.py --part test --final
+```
 
 ## Tests
 

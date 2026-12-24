@@ -17,6 +17,10 @@ test_equal_threshold (test_alma_fast_finder.TestFastFinder.test_equal_threshold)
 test_fallback (test_alma_fast_finder.TestFastFinder.test_fallback) ... ok
 test_no_detections (test_alma_fast_finder.TestFastFinder.test_no_detections) ... ok
 test_stage_separation (test_alma_fast_finder.TestFastFinder.test_stage_separation) ... ok
+test_a_different_choice_saves_nothing (test_build_baseline_classifier.Rebuild.test_a_different_choice_saves_nothing) ... ok
+test_different_evidence_saves_nothing (test_build_baseline_classifier.Rebuild.test_different_evidence_saves_nothing) ... ok
+test_matching_evidence_saves_the_classifier (test_build_baseline_classifier.Rebuild.test_matching_evidence_saves_the_classifier) ... ok
+test_missing_photos_are_explained (test_build_baseline_classifier.Rebuild.test_missing_photos_are_explained) ... ok
 test_build_writes_lists_and_uses_only_training_rows (test_cascade_data.BuildTests.test_build_writes_lists_and_uses_only_training_rows) ... ok
 test_negatives_never_contain_a_plate (test_cascade_data.CropTests.test_negatives_never_contain_a_plate) ... ok
 test_positive_crops_have_window_size (test_cascade_data.CropTests.test_positive_crops_have_window_size) ... ok
@@ -27,7 +31,7 @@ test_longest_side_is_working_side (test_cascade_data.WorkingSizeTests.test_longe
 test_boxes_are_mapped_back_to_original_pixels (test_detector.MappingTests.test_boxes_are_mapped_back_to_original_pixels) ... ok
 test_memo_is_used_for_identical_images (test_detector.MappingTests.test_memo_is_used_for_identical_images) ... ok
 test_bad_file_raises (test_detector.PretrainedCascadeTests.test_bad_file_raises) ... ok
-test_runs_with_a_real_cascade_file (test_detector.PretrainedCascadeTests.test_runs_with_a_real_cascade_file) ... skipped 'pretrained cascade not available'
+test_runs_with_a_real_cascade_file (test_detector.PretrainedCascadeTests.test_runs_with_a_real_cascade_file) ... ok
 test_recheck_detector_maps_boxes_back_and_reuses_candidates (test_detector.RecheckPipelineTests.test_recheck_detector_maps_boxes_back_and_reuses_candidates) ... ok
 test_bootstrap_is_repeatable_with_group_seed (test_evaluation.TestEvaluation.test_bootstrap_is_repeatable_with_group_seed) ... ok
 test_duplicate_prediction_is_false_positive (test_evaluation.TestEvaluation.test_duplicate_prediction_is_false_positive) ... ok
@@ -51,6 +55,21 @@ test_length_matches_declared_length (test_features.FeatureTests.test_length_matc
 test_patch_has_fixed_size (test_features.FeatureTests.test_patch_has_fixed_size) ... ok
 test_plate_and_background_differ (test_features.FeatureTests.test_plate_and_background_differ) ... ok
 test_same_input_gives_same_vector (test_features.FeatureTests.test_same_input_gives_same_vector) ... ok
+test_a_clean_frozen_commit_passes (test_final_evaluation.Freeze.test_a_clean_frozen_commit_passes) ... ok
+test_changed_files_are_refused (test_final_evaluation.Freeze.test_changed_files_are_refused) ... ok
+test_missing_tag_is_refused (test_final_evaluation.Freeze.test_missing_tag_is_refused) ... ok
+test_moved_head_is_refused (test_final_evaluation.Freeze.test_moved_head_is_refused) ... ok
+test_a_clear_gain_excludes_zero (test_final_evaluation.PairedChanges.test_a_clear_gain_excludes_zero) ... ok
+test_no_difference_includes_zero (test_final_evaluation.PairedChanges.test_no_difference_includes_zero) ... ok
+test_resampling_keeps_groups_together_and_is_repeatable (test_final_evaluation.PairedChanges.test_resampling_keeps_groups_together_and_is_repeatable) ... ok
+test_table_rows_and_alignment (test_final_evaluation.PairedChanges.test_table_rows_and_alignment) ... ok
+test_hold_rehearsal_writes_every_file (test_final_evaluation.WholeRun.test_hold_rehearsal_writes_every_file) ... ok
+test_limit_keeps_the_first_photos (test_final_evaluation.WholeRun.test_limit_keeps_the_first_photos) ... ok
+test_missing_baseline_classifier_is_explained (test_final_evaluation.WholeRun.test_missing_baseline_classifier_is_explained) ... ok
+test_test_photos_need_the_flag (test_final_evaluation.WholeRun.test_test_photos_need_the_flag) ... ok
+test_test_photos_need_the_freeze (test_final_evaluation.WholeRun.test_test_photos_need_the_freeze) ... ok
+test_test_photos_refuse_a_limit (test_final_evaluation.WholeRun.test_test_photos_refuse_a_limit) ... ok
+test_test_photos_run_once (test_final_evaluation.WholeRun.test_test_photos_run_once) ... ok
 test_one_row_per_box_with_position (test_plate_finder.Features.test_one_row_per_box_with_position) ... ok
 test_overlaps (test_plate_finder.Features.test_overlaps) ... ok
 test_no_candidates_gives_nothing (test_plate_finder.Finder.test_no_candidates_gives_nothing) ... ok
@@ -73,6 +92,7 @@ test_no_detection_gives_no_plate (test_plate_pipeline.OneImage.test_no_detection
 test_one_search_several_classifiers (test_plate_pipeline.Pipeline.test_one_search_several_classifiers) ... ok
 test_runs_on_hold_and_summarises (test_plate_pipeline.Pipeline.test_runs_on_hold_and_summarises) ... ok
 test_test_split_is_refused (test_plate_pipeline.Pipeline.test_test_split_is_refused) ... ok
+test_test_split_runs_only_when_allowed (test_plate_pipeline.Pipeline.test_test_split_runs_only_when_allowed) ... ok
 test_keeps_the_highest_score_after_nms (test_plate_pipeline.TopBox.test_keeps_the_highest_score_after_nms) ... ok
 test_overlap_with_the_reference (test_plate_pipeline.TopBox.test_overlap_with_the_reference) ... ok
 test_returns_none_without_detections (test_plate_pipeline.TopBox.test_returns_none_without_detections) ... ok
@@ -83,6 +103,7 @@ test_feature_groups_change_the_length (test_plate_type.Features.test_feature_gro
 test_red_and_white_plates_are_told_apart_by_colour (test_plate_type.Features.test_red_and_white_plates_are_told_apart_by_colour) ... ok
 test_file_names_give_the_class (test_plate_type.Labels.test_file_names_give_the_class) ... ok
 test_table_uses_the_largest_box_and_locks_test (test_plate_type.Labels.test_table_uses_the_largest_box_and_locks_test) ... ok
+test_take_opens_the_test_part_only_when_asked (test_plate_type.Labels.test_take_opens_the_test_part_only_when_asked) ... ok
 test_take_refuses_the_test_part (test_plate_type.Labels.test_take_refuses_the_test_part) ... ok
 test_crops_for_several_margins_and_a_transform (test_plate_type.Loading.test_crops_for_several_margins_and_a_transform) ... ok
 test_bootstrap_interval_holds_the_estimate (test_plate_type.Scores.test_bootstrap_interval_holds_the_estimate) ... ok
@@ -172,6 +193,6 @@ test_clahe_detector_sees_the_clahe_picture (test_working_size.WorkingPicture.tes
 test_longer_side_follows_the_working_size (test_working_size.WorkingPicture.test_longer_side_follows_the_working_size) ... ok
 
 ----------------------------------------------------------------------
-Ran 172 tests in 15.861s
+Ran 193 tests in 91.662s
 
-OK (skipped=1)
+OK

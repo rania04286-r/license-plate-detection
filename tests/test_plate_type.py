@@ -65,6 +65,12 @@ class Labels(unittest.TestCase):
             pt.take(table, "test")
         self.assertEqual(len(pt.take(table, "hold")), 1)
 
+    def test_take_opens_the_test_part_only_when_asked(self):
+        table = pt.plate_table(manifest_rows(), allow_test=True)
+        self.assertEqual(len(pt.take(table, "test", allow_test=True)), 1)
+        with self.assertRaises(PermissionError):
+            pt.take(table, "test", allow_test=False)
+
 
 class Features(unittest.TestCase):
     def test_crop_has_the_requested_size(self):
