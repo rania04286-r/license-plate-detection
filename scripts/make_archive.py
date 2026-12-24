@@ -4,9 +4,11 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-NAME = "CV_Team00_Stage4.zip"
+NAME = "CV_Team00_Stage5.zip"
+MAX_MB = 250
+VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 FILES = ["README.md", "requirements.txt", "environment.txt"]
-FOLDERS = ["src", "notebooks", "colab", "tests", "scripts", "models", "results", "report"]
+FOLDERS = ["src", "notebooks", "colab", "tests", "scripts", "models", "results", "report", "samples", "demo"]
 SKIP_PARTS = {"__pycache__", ".ipynb_checkpoints", ".venv", ".git", ".vscode"}
 SKIP_SUFFIXES = {".pyc", ".pkl", ".zip", ".aux", ".log", ".out", ".synctex.gz", ".fls", ".fdb_latexmk", ".bbl", ".blg"}
 REQUIRED = [
@@ -24,6 +26,13 @@ REQUIRED = [
     "src/predict_plate.py",
     "src/scorer_groups.py",
     "src/fast_finder.py",
+    "scripts/final_evaluation.py",
+    "scripts/build_baseline_classifier.py",
+    "scripts/check_samples.py",
+    "scripts/make_report_numbers.py",
+    "scripts/make_report_figures.py",
+    "samples/README.md",
+    "samples/expected/predictions.csv",
     "notebooks/04_baseline_validation.ipynb",
     "notebooks/05_box_recheck_v2.ipynb",
     "notebooks/11_plate_type_stage4.ipynb",
@@ -35,6 +44,14 @@ REQUIRED = [
     "models/plate_type/system.json",
     "models/plate_type/plate_scorer.joblib",
     "models/plate_type/type_classifier.joblib",
+    "models/plate_type/baseline_classifier.joblib",
+    "results/stage5/final_test/summary.csv",
+    "results/stage5/final_test/settings.json",
+    "results/stage5/final_test/paired_changes.csv",
+    "results/stage5/final_test/per_image.csv",
+    "results/stage5/final_test/confusion.csv",
+    "report/test_numbers.tex",
+    "report/test_tables.tex",
     "results/manifest.csv",
     "results/verify/verify_report.txt",
     "results/baseline/settings.json",
@@ -68,17 +85,28 @@ def collect():
     return found, report
 
 
-def main():
-    found, report = collect()
-    names = {p.relative_to(REPO).as_posix() for p in found}
+def problems(names, numbers_text):
     missing = [name for name in REQUIRED if name not in names]
     missing += [pattern for pattern in REQUIRED_MATCHING if not fnmatch.filter(names, pattern)]
     pdfs = [n for n in names if n.startswith("report/") and n.endswith(".pdf")]
     tex = [n for n in names if n.startswith("report/") and n.endswith(".tex")]
+    videos = [n for n in names if n.startswith("demo/") and Path(n).suffix.lower() in VIDEO_SUFFIXES]
     if not pdfs:
         missing.append("report/*.pdf")
     if not tex:
         missing.append("report/*.tex")
+    if not videos:
+        missing.append("demo/ video file")
+    if "pending" in numbers_text:
+        missing.append("report/test_numbers.tex still says pending, run make_report_numbers.py after the test run")
+    return missing
+
+
+def main():
+    found, report = collect()
+    names = {p.relative_to(REPO).as_posix() for p in found}
+    numbers = REPO / "report" / "test_numbers.tex"
+    missing = problems(names, numbers.read_text(encoding="utf-8") if numbers.exists() else "")
     if missing:
         print("MISSING, the archive was not written:")
         for name in missing:
@@ -90,6 +118,10 @@ def main():
             archive.write(path, path.relative_to(REPO).as_posix())
     total = target.stat().st_size / 1e6
     print(len(found), "files,", round(total, 1), "MB ->", target)
+    if total >= MAX_MB:
+        target.unlink()
+        print(f"TOO BIG: the platform allows {MAX_MB} MB, the archive was deleted. Make the video smaller.")
+        sys.exit(1)
     for path in found:
         size = path.stat().st_size / 1e6
         if size > BIG_MB:
