@@ -78,8 +78,8 @@ def plate_table(manifest, allow_test=False):
     return pd.DataFrame(table)
 
 
-def take(table, part):
-    if part == "test":
+def take(table, part, allow_test=False):
+    if part == "test" and not allow_test:
         raise PermissionError("The test set is locked until the final evaluation (Stage 5).")
     rows = table[table["part"] == part].reset_index(drop=True)
     if rows.empty:
@@ -223,7 +223,7 @@ def choose_model(x_train, y_train, x_tune, y_tune, grid=(0.1, 1.0, 10.0)):
 
 
 def per_class(y_true, y_pred, labels=CLASSES):
-    precision, recall, f1, support = precision_recall_fscore_support(y_true, y_pred, labels=list(labels), zero_division=0)
+    precision, recall, f1, support = precision_recall_fscore_support(y_true, y_pred, labels=list(labels), average=None, zero_division=0)
     return pd.DataFrame({"class": labels, "precision": precision.round(4), "recall": recall.round(4), "f1": f1.round(4), "plates": support})
 
 

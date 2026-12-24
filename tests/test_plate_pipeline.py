@@ -106,6 +106,15 @@ class Pipeline(unittest.TestCase):
         with self.assertRaises(PermissionError):
             pp.run_pipeline(rows, self.manifest, self.folder.name, FixedDetector([]), FixedModel())
 
+    def test_test_split_runs_only_when_allowed(self):
+        rows = pt.take(pt.plate_table(self.manifest, allow_test=True), "test", allow_test=True)
+        detector = FixedDetector([[110, 85, 290, 118, 2.0]])
+        table = pp.run_pipeline(rows, self.manifest, self.folder.name, detector, FixedModel(), allow_test=True)
+        self.assertEqual(len(table), 1)
+        self.assertTrue(table["located"].all())
+        with self.assertRaises(PermissionError):
+            pp.run_pipeline(rows, self.manifest, self.folder.name, detector, FixedModel(), allow_test=False)
+
 
 if __name__ == "__main__":
     unittest.main()

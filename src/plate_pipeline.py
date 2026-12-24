@@ -145,7 +145,8 @@ def run_pipeline_models(
     models,
     groups=pt.FEATURE_GROUPS,
     contrast="equalise",
-    transform=None
+    transform=None,
+    allow_test=False
 ):
     """
     Run the full plate detection and classification pipeline.
@@ -169,7 +170,7 @@ def run_pipeline_models(
     for _, row in rows.iterrows():
 
         # Never evaluate on the locked test set
-        if row["split"] == "test":
+        if row["split"] == "test" and not allow_test:
             raise PermissionError(
                 "The test set is locked until "
                 "the final evaluation (Stage 5)."
@@ -243,7 +244,8 @@ def run_pipeline(
     model,
     groups=pt.FEATURE_GROUPS,
     contrast="equalise",
-    transform=None
+    transform=None,
+    allow_test=False
 ):
     """
     Run the full pipeline with one classifier.
@@ -257,7 +259,8 @@ def run_pipeline(
         {"model": model},
         groups=groups,
         contrast=contrast,
-        transform=transform
+        transform=transform,
+        allow_test=allow_test
     )["model"]
 
 
