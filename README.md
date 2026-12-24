@@ -18,6 +18,7 @@ Team members: start with [TEAM_GUIDE.md](TEAM_GUIDE.md).
 | `models` | Trained cascades, the re-check model and the plate type system (`models/plate_type`) |
 | `results` | Manifest and the evidence produced by the notebooks (`results/stage4` for Stage 4) |
 | `report` | The report (LaTeX source and PDF) |
+| `samples` | Example photos with the expected outputs of the system |
 | `notes` | LaTeX template for the individual notes |
 | `data`, `outputs` | Dataset and large intermediate files (not tracked) |
 
@@ -47,6 +48,14 @@ finder, classifier = predict_plate.load_system()
 ```
 
 A photo takes about 0.3 seconds on a laptop CPU.
+
+Example photos and the answers the system gives for them are in `samples`. This check needs no dataset:
+
+```
+.\.venv\Scripts\python scripts\check_samples.py
+```
+
+The last line says how many of the photos give the expected type and box. More in `samples/README.md`.
 
 ## Order of work
 
