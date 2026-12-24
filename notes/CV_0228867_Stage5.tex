@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\setlength{\parskip}{5pt}
+
+\title{\textbf{Final Contribution Statement}\\[6pt]
+       \large Computer Vision 1905322, Stage 5}
+
+\author{
+    Rania Qasem Ali Abu Al-Samen (0228867)\\[6pt]
+    \small The University of Jordan, First Semester 2026/2027}
+
+\date{January 2027}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\textbf{My work.} In Stage 4 I ran the ablation of the plate scorer's feature groups: notebook 15, \texttt{src/scorer\_groups.py} (commit \texttt{754ec75}) and the results in \texttt{results/stage4/rania\_scorer\_ablation}, merged in pull request 10. In Stage 5 I was responsible for the final evaluation and ran it: \texttt{scripts/final\_evaluation.py} and \texttt{scripts/build\_baseline\_classifier.py} (\texttt{fc50be4}, pull request 13), the ten example photographs and their check in \texttt{samples} (\texttt{7704e5e}, pull request 14), box precision, recall and $F_1$ (pull request 15), and the scripts that write the report numbers and build the archive (\texttt{1e5bbd3}, pull request 16). I ran the single test run on 24 December 2026 on my laptop. Its files and settings are in \texttt{results/stage5/final\_test} (pull request 17).
+
+\textbf{Integration task.} I did the integration for the team. I merged pull requests 10 to 17, tagged \texttt{stage5-freeze} on commit \texttt{c61577b} before the test, and the final script refuses to run on the test photographs unless that tag is the current commit and \texttt{src} and \texttt{models} are unchanged. I left the older branches \texttt{asmaa/stage4-robustness} and \texttt{alma/stage4-thresholds} unmerged, because they would have overwritten \texttt{src/plate\_pipeline.py}. I also merged the finished report with the real test numbers (pull requests 16 and 17).
+
+\textbf{What I would change with more time.} First, I would collect more diplomatic and foreign plates and label them from the plate itself instead of the file name. Diplomatic has only 55 training plates and none of the 15 test plates was named correctly, so that class can be neither learned nor judged well. Second, I would improve the finder for foreign plates. Only 57 percent of them were located, and 18 foreign photographs were called military, each time with the box off the plate, for example on a red tail light or a red window. I would add foreign plates to the cascade training data and test the red-area search against red lights.
+
+\textbf{Tools.} I used Claude (Anthropic) in Stages 4 and 5 to help write and debug the code, including the final evaluation, the example set, the report scripts and the archive script, and to draft the report text and explain the git steps. I ran every command myself, ran the single test run, merged the pull requests and decided which system to freeze and test. I checked the code with the unit tests (222 pass), by rerunning the final script on the hold-out half against the committed Stage 4 results (772 of 772 photographs identical), and by letting a script write the report numbers from the result files.
+
+\end{document}

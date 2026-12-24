@@ -29,7 +29,19 @@ py -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Place the Roboflow Pascal VOC export (version 12) in `data/raw`, so that `data/raw/train`, `data/raw/valid` and `data/raw/test` exist. Exact package versions are in `environment.txt`.
+Exact package versions are in `environment.txt`. The dataset is described in the next section. The sample photos in `samples` and the sample check below need no dataset.
+
+## Data
+
+The photographs and plate boxes come from the Roboflow Universe dataset License Plate Recognition, version 12 (https://universe.roboflow.com/roboflow-universe-projects/license-plate-recognition-rxg4e). It is published under CC BY 4.0, which allows use and sharing with credit to the authors, and we use it only to train and evaluate the classifiers of this course project. It holds 10,125 photographs. It is not part of the archive, because the brief asks us to leave out large copies of datasets.
+
+To get it, open the address above, choose version 12, download it in the Pascal VOC format (Roboflow may ask for a free account, any account works) and unzip it into `data/raw`, so that `data/raw/train`, `data/raw/valid` and `data/raw/test` exist. To keep it somewhere else, set the environment variable `CV_DATA` to that folder. A correct download gives 10125 for this command:
+
+```
+(Get-ChildItem data\raw -Recurse -Filter *.jpg).Count
+```
+
+`results/manifest.csv` lists every photograph with its file name, boxes, duplicate group and part (train, validation or test, and for validation photographs the half used for tuning or for hold-out), so the split is the same on every computer. The five plate types come from the file name prefixes, as explained in the report.
 
 ## Run the system on your own photos
 
