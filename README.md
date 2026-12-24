@@ -90,6 +90,8 @@ Every reported number can be traced to the notebooks, `results/manifest.csv` and
 
 The final comparison runs the baseline (the Stage 3 detector with the notebook 11 classifier) and the final system on the same photos. It saves the results table, the paired changes with 95% intervals, the confusion matrices, the list of failures, example pictures and a record of the settings and file hashes.
 
+Next to the type scores (accuracy and macro F1) the table has box scores. Each photo gets one box, a hit is a box that overlaps an annotated plate with an IoU of at least 0.5, precision counts photos with a box, and recall counts all annotated plates in the photos, so a photo with two plates can find only one. These box scores are not comparable with the Stage 3 table, which counted every detection.
+
 The baseline classifier is not stored by the notebooks, so it is rebuilt from the training photos with the notebook 11 recipe. It is saved only if its hold confusion matrix equals the one in `results/stage4/plate_type`:
 
 ```

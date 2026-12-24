@@ -78,6 +78,45 @@ def paired_share_change(first, second, groups, n=pt.N_BOOTSTRAP, seed=SEED, leve
     }
 
 
+def group_interval(statistic, arrays, groups, n=pt.N_BOOTSTRAP, seed=SEED, level=0.95):
+    arrays = [np.asarray(a) for a in arrays]
+    groups = np.asarray(groups)
+    unique = np.unique(groups)
+    members = {g: np.flatnonzero(groups == g) for g in unique}
+    rng = np.random.default_rng(seed)
+    values = []
+    for _ in range(n):
+        picked = np.concatenate([members[g] for g in rng.choice(unique, size=len(unique), replace=True)])
+        values.append(statistic(*[a[picked] for a in arrays]))
+    tail = (1 - level) / 2
+    return float(np.quantile(values, tail)), float(np.quantile(values, 1 - tail))
+
+
+def box_scores(found, located, plates):
+    hits = float(np.asarray(located).sum())
+    sent = float(np.asarray(found).sum())
+    wanted = float(np.asarray(plates).sum())
+    precision = hits / sent if sent else 0.0
+    recall = hits / wanted if wanted else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if hits else 0.0
+    return precision, recall, f1
+
+
+def box_f1_only(found, located, plates):
+    return box_scores(found, located, plates)[2]
+
+
+def box_f1_change(base, final):
+    arrays = [base["found"], base["located"], base["plates"], final["found"], final["located"], final["plates"]]
+    change = box_f1_only(final["found"], final["located"], final["plates"]) - box_f1_only(base["found"], base["located"], base["plates"])
+
+    def difference(base_found, base_located, base_plates, final_found, final_located, final_plates):
+        return box_f1_only(final_found, final_located, final_plates) - box_f1_only(base_found, base_located, base_plates)
+
+    low, high = group_interval(difference, arrays, final["group"])
+    return {"change": round(change, 4), "ci_low": round(low, 4), "ci_high": round(high, 4), "excludes_zero": bool(low > 0 or high < 0)}
+
+
 def right_type(table):
     return (table["true"] == table["predicted"]).to_numpy()
 
@@ -98,6 +137,7 @@ def changes_table(runs):
     )
     for name, before, after in pairs:
         rows.append({"measure": name, **paired_share_change(before, after, groups)})
+    rows.append({"measure": "box F1", **box_f1_change(base, final)})
     return pd.DataFrame(rows)
 
 
@@ -106,6 +146,9 @@ def summary_table(runs, device):
     for name, table in runs.items():
         row = pp.summarise(name, table)
         row["located_and_right_type"] = round(float((table["located"] & (table["true"] == table["predicted"])).mean()), 4)
+        precision, recall, f1 = box_scores(table["found"], table["located"], table["plates"])
+        low, high = group_interval(box_f1_only, [table["found"], table["located"], table["plates"]], table["group"])
+        row.update(box_precision=round(precision, 4), box_recall=round(recall, 4), box_f1=round(f1, 4), box_f1_ci_low=round(low, 4), box_f1_ci_high=round(high, 4))
         row["device"] = device
         rows.append(row)
     return pd.DataFrame(rows)
@@ -116,7 +159,9 @@ def run_in_chunks(rows, manifest, data_dir, finder, model, allow_test, label):
     for start in range(0, len(rows), CHUNK):
         parts.append(pp.run_pipeline(rows.iloc[start:start + CHUNK], manifest, data_dir, finder, model, allow_test=allow_test))
         print(f"{label}: {min(start + CHUNK, len(rows))} of {len(rows)} photos", flush=True)
-    return pd.concat(parts, ignore_index=True)
+    table = pd.concat(parts, ignore_index=True)
+    table["plates"] = table["image"].map(manifest.set_index("image")["n_boxes"]).astype(int)
+    return table
 
 
 def agreement_with_committed(runs, folder=COMMITTED):
@@ -197,6 +242,7 @@ def settings_record(part, rows, commit):
         "baseline_classifier": "notebook 11 classifier, trained on annotated train plates only",
         "box_choice": "highest score after cleaning and NMS, no score threshold",
         "located_if_iou_at_least": pp.IOU_LOCATED,
+        "box_scores": "one predicted box per photo, a hit when it overlaps an annotated plate with IoU of at least 0.5, precision over photos with a box, recall over all annotated plates in the photos",
         "bootstrap": {"resamples": pt.N_BOOTSTRAP, "seed": SEED, "level": 0.95, "unit": "whole groups"},
         "sha256": {p.name: file_hash(p) for p in tracked},
         "device": f"{platform.processor() or platform.machine()}, {platform.system()} {platform.release()}",
@@ -250,7 +296,7 @@ def main(argv=None):
     summary, changes = save_results(runs, manifest, config.DATA, folder, record["device"])
     (folder / "settings.json").write_text(json.dumps(record, indent=2))
 
-    show = ["method", "plates", "share_with_a_box", "share_located", "accuracy", "macro_f1", "macro_f1_4", "located_and_right_type", "ms_per_image"]
+    show = ["method", "plates", "share_with_a_box", "share_located", "box_precision", "box_recall", "box_f1", "accuracy", "macro_f1", "macro_f1_4", "located_and_right_type", "ms_per_image"]
     print()
     print(summary[show].to_string(index=False))
     print()
