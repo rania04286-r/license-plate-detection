@@ -146,6 +146,17 @@ test_dim (test_robustness.TestRobustness.test_dim) ... ok
 test_invalid_blur_size (test_robustness.TestRobustness.test_invalid_blur_size) ... ok
 test_invalid_factor (test_robustness.TestRobustness.test_invalid_factor) ... ok
 test_wrap_detector (test_robustness.TestRobustness.test_wrap_detector) ... ok
+test_a_different_type_fails (test_samples.Check.test_a_different_type_fails) ... ok
+test_a_missing_photo_fails (test_samples.Check.test_a_missing_photo_fails) ... ok
+test_a_small_box_shift_is_allowed_but_a_large_one_is_not (test_samples.Check.test_a_small_box_shift_is_allowed_but_a_large_one_is_not) ... ok
+test_main_stops_when_something_differs (test_samples.Check.test_main_stops_when_something_differs) ... ok
+test_no_plate_expected_and_found (test_samples.Check.test_no_plate_expected_and_found) ... ok
+test_same_system_passes (test_samples.Check.test_same_system_passes) ... ok
+test_the_expected_file_round_trips_through_csv (test_samples.Check.test_the_expected_file_round_trips_through_csv) ... ok
+test_choice_has_two_per_class_from_hold_only (test_samples.Make.test_choice_has_two_per_class_from_hold_only) ... ok
+test_choice_is_repeatable (test_samples.Make.test_choice_is_repeatable) ... ok
+test_main_writes_photos_and_expected_outputs_then_refuses_a_second_run (test_samples.Make.test_main_writes_photos_and_expected_outputs_then_refuses_a_second_run) ... ok
+test_missing_photos_are_explained (test_samples.Make.test_missing_photos_are_explained) ... ok
 test_loaded_cache_works_with_the_finder_functions (test_scorer_groups.Cache.test_loaded_cache_works_with_the_finder_functions) ... ok
 test_saved_cache_comes_back_the_same_without_pickle (test_scorer_groups.Cache.test_saved_cache_comes_back_the_same_without_pickle) ... ok
 test_each_range_matches_its_group_alone (test_scorer_groups.Columns.test_each_range_matches_its_group_alone) ... ok
@@ -193,6 +204,6 @@ test_clahe_detector_sees_the_clahe_picture (test_working_size.WorkingPicture.tes
 test_longer_side_follows_the_working_size (test_working_size.WorkingPicture.test_longer_side_follows_the_working_size) ... ok
 
 ----------------------------------------------------------------------
-Ran 193 tests in 91.662s
+Ran 204 tests in 46.355s
 
 OK
