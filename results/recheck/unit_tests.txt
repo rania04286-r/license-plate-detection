@@ -75,6 +75,12 @@ test_test_photos_need_the_flag (test_final_evaluation.WholeRun.test_test_photos_
 test_test_photos_need_the_freeze (test_final_evaluation.WholeRun.test_test_photos_need_the_freeze) ... ok
 test_test_photos_refuse_a_limit (test_final_evaluation.WholeRun.test_test_photos_refuse_a_limit) ... ok
 test_test_photos_run_once (test_final_evaluation.WholeRun.test_test_photos_run_once) ... ok
+test_a_complete_set_has_no_problems (test_make_archive.Archive.test_a_complete_set_has_no_problems) ... ok
+test_a_missing_video_is_reported (test_make_archive.Archive.test_a_missing_video_is_reported) ... ok
+test_a_video_outside_demo_does_not_count (test_make_archive.Archive.test_a_video_outside_demo_does_not_count) ... ok
+test_every_required_file_is_checked (test_make_archive.Archive.test_every_required_file_is_checked) ... ok
+test_pending_numbers_block_the_archive (test_make_archive.Archive.test_pending_numbers_block_the_archive) ... ok
+test_the_name_and_limit_are_stage_5 (test_make_archive.Archive.test_the_name_and_limit_are_stage_5) ... ok
 test_one_row_per_box_with_position (test_plate_finder.Features.test_one_row_per_box_with_position) ... ok
 test_overlaps (test_plate_finder.Features.test_overlaps) ... ok
 test_no_candidates_gives_nothing (test_plate_finder.Finder.test_no_candidates_gives_nothing) ... ok
@@ -146,6 +152,13 @@ test_examples_have_consistent_shapes (test_recheck.RecheckTests.test_examples_ha
 test_refinement_can_be_switched_off (test_recheck.RecheckTests.test_refinement_can_be_switched_off) ... ok
 test_refinement_moves_boxes_toward_reference (test_recheck.RecheckTests.test_refinement_moves_boxes_toward_reference) ... ok
 test_scores_separate_plates_from_background (test_recheck.RecheckTests.test_scores_separate_plates_from_background) ... ok
+test_pipeline_figure_is_written (test_report_numbers.Figures.test_pipeline_figure_is_written) ... ok
+test_a_hold_folder_never_says_test (test_report_numbers.Numbers.test_a_hold_folder_never_says_test) ... ok
+test_every_table_has_balanced_environments (test_report_numbers.Numbers.test_every_table_has_balanced_environments) ... ok
+test_main_writes_numbers_tables_and_figure (test_report_numbers.Numbers.test_main_writes_numbers_tables_and_figure) ... ok
+test_pending_and_real_define_the_same_macros (test_report_numbers.Numbers.test_pending_and_real_define_the_same_macros) ... ok
+test_pending_mode_needs_no_results (test_report_numbers.Numbers.test_pending_mode_needs_no_results) ... ok
+test_values_are_formatted_and_counted (test_report_numbers.Numbers.test_values_are_formatted_and_counted) ... ok
 test_blur (test_robustness.TestRobustness.test_blur) ... ok
 test_dim (test_robustness.TestRobustness.test_dim) ... ok
 test_invalid_blur_size (test_robustness.TestRobustness.test_invalid_blur_size) ... ok
@@ -209,6 +222,6 @@ test_clahe_detector_sees_the_clahe_picture (test_working_size.WorkingPicture.tes
 test_longer_side_follows_the_working_size (test_working_size.WorkingPicture.test_longer_side_follows_the_working_size) ... ok
 
 ----------------------------------------------------------------------
-Ran 209 tests in 82.015s
+Ran 222 tests in 46.537s
 
 OK

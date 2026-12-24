@@ -1,0 +1,91 @@
+\begin{table}[htbp]
+    \centering
+    \caption{Final results on the \EvalPhotos{} \EvalPartText{}. Located is the share of photos whose chosen box has an IoU of at least 0.5 with an annotated plate; Both right is the share located with the right type; intervals are 95\% group bootstrap intervals for macro $F_1$; times are milliseconds per photo on the laptop named in Section~\ref{sec:test}.}
+    \label{tab:testresults}
+    \footnotesize
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xrrccrr@{}}
+        \toprule
+        System & Located & Acc. & Macro $F_1$, 5 types & Macro $F_1$, 4 types & Both right & ms \\
+        \midrule
+        Baseline & pending & pending & pending & pending & pending & pending \\
+        Final system & pending & pending & pending & pending & pending & pending \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Box scores on the \EvalPhotos{} \EvalPartText{}. Each photo gets one box; a hit needs an IoU of at least 0.5 with an annotated plate. Precision counts photos with a box, recall counts every annotated plate, so a photo with two plates can find only one.}
+    \label{tab:testbox}
+    \small
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xccc@{}}
+        \toprule
+        System & Precision & Recall & $F_1$ \\
+        \midrule
+        Baseline & pending & pending & pending \\
+        Final system & pending & pending & pending \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Final system minus baseline on the same \EvalPartText{}, with 95\% bootstrap intervals over whole groups (1,000 resamples, seed 42).}
+    \label{tab:testchanges}
+    \small
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xcc@{}}
+        \toprule
+        Measure & Change & 95\% interval \\
+        \midrule
+        Macro $F_1$, 5 types & pending & pending \\
+        Macro $F_1$, 4 types & pending & pending \\
+        Share located & pending & pending \\
+        Box $F_1$ & pending & pending \\
+        Accuracy & pending & pending \\
+        Located and right type & pending & pending \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Results by plate type on the \EvalPartText{}. Located is the share of photos of that type whose box is on the plate (final system); recall and $F_1$ are for the type given to the largest plate of each photo.}
+    \label{tab:testclasses}
+    \small
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xrrcccc@{}}
+        \toprule
+        & & & \multicolumn{2}{c}{Final system} & \multicolumn{2}{c}{Baseline} \\
+        \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+        Type & Plates & Located & Recall & $F_1$ & Recall & $F_1$ \\
+        \midrule
+        Car & pending & pending & pending & pending & pending & pending \\
+        Motorbike & pending & pending & pending & pending & pending & pending \\
+        Military & pending & pending & pending & pending & pending & pending \\
+        Diplomatic & pending & pending & pending & pending & pending & pending \\
+        Foreign & pending & pending & pending & pending & pending & pending \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Confusion matrix of the final system on the \EvalPartText{}: rows are the true type, columns the type given.}
+    \label{tab:testconfusion}
+    \small
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+        \toprule
+        True \textbackslash{} given & Car & Motorbike & Military & Diplomatic & Foreign & No plate \\
+        \midrule
+        Car & pending & pending & pending & pending & pending & pending \\
+        Motorbike & pending & pending & pending & pending & pending & pending \\
+        Military & pending & pending & pending & pending & pending & pending \\
+        Diplomatic & pending & pending & pending & pending & pending & pending \\
+        Foreign & pending & pending & pending & pending & pending & pending \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

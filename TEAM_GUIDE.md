@@ -151,3 +151,23 @@ The team deadline is **Thursday 24 December 2026**.
 | 1 | Each member | Push your branch and open your pull request as early as you can. |
 | 2 | Rania | Merges all pull requests with "Create a merge commit". |
 | 3 | Each member | Uploads their own PDF. Rania uploads the team archive. |
+
+## 8. Stage 5: what each member does
+
+The system is frozen and the test photos are used once, by Rania, on her laptop. Nobody opens the test photos, changes `src` or `models`, or runs `--part test`. Everyone else works on their own branch and pull request.
+
+| Item | Who | File and what to do |
+|---|---|---|
+| Code review | Each member | One written review of another member's code, saved as `results/reviews/review_<reviewer>_of_<author>.md`, 5 to 8 sentences: which files you read, one thing you found or checked, what the author changed or answered. Pairs from the Stage 2 plan: Rania reviews Alma, Alma reviews Asmaa, Asmaa reviews Laya, Laya reviews Rania. |
+| Final statement | Each member | `CV_StudentID_Stage5.pdf` in LaTeX from `notes/final_statement_template.tex`, one page at most, five short paragraphs filled in as the template says. Write it yourself. It goes on the e-learning page as its own file and is not inside the team zip. |
+| Demonstration video | All four | 4 to 5 minutes, screen recorded: the input, running the system, representative outputs, one limitation. Each member speaks and explains one technical part. Suggested split: Laya the finder and classifier, Asmaa failures and robustness, Rania the evaluation protocol and final results, Alma speed and the faster finder. |
+| Team zip | Rania | `python scripts\make_archive.py` after the test run, the final report PDF and the video in `demo` |
+
+| Member | Student number | Statement file name |
+|---|---|---|
+| Rania | 0228867 | `CV_0228867_Stage5.pdf` |
+| Laya | 0231137 | `CV_0231137_Stage5.pdf` |
+| Alma | 0226424 | `CV_0226424_Stage5.pdf` |
+| Asmaa | 0221896 | `CV_0221896_Stage5.pdf` |
+
+The video must be small enough that the whole zip stays under 250 MB (the zip is about 84 MB without it, so keep the video under about 100 MB). The Stage 5 deadline is Tuesday 5 January 2027, 23:59.
