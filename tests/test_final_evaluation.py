@@ -50,6 +50,7 @@ def table_of(names, located, predicted, truth="military"):
             "true": truth,
             "predicted": predicted,
             "found": True,
+            "plates": 1,
             "located": located,
             "iou": [0.9 if v else 0.1 for v in located],
             "box": [[1, 1, 2, 2]] * len(names),
@@ -113,12 +114,55 @@ class PairedChanges(unittest.TestCase):
         changes = fe.changes_table({fe.BASELINE: base, fe.FINAL: final})
         self.assertEqual(
             list(changes["measure"]),
-            ["macro F1, 5 classes", "macro F1, 4 classes", "share located", "accuracy", "located and right type"],
+            ["macro F1, 5 classes", "macro F1, 4 classes", "share located", "accuracy", "located and right type", "box F1"],
         )
         self.assertEqual(float(changes.loc[changes["measure"] == "share located", "change"].iloc[0]), 1.0)
         shuffled = final.iloc[::-1].reset_index(drop=True)
         with self.assertRaises(ValueError):
             fe.changes_table({fe.BASELINE: base, fe.FINAL: shuffled})
+
+
+class BoxScores(unittest.TestCase):
+    def test_precision_recall_and_f1(self):
+        precision, recall, f1 = fe.box_scores([True, True, True, False], [True, False, True, False], [1, 1, 2, 1])
+        self.assertAlmostEqual(precision, 2 / 3)
+        self.assertAlmostEqual(recall, 0.4)
+        self.assertAlmostEqual(f1, 0.5)
+
+    def test_no_hit_gives_zero(self):
+        self.assertEqual(fe.box_scores([True, True], [False, False], [1, 1]), (0.0, 0.0, 0.0))
+        self.assertEqual(fe.box_scores([False, False], [False, False], [1, 1]), (0.0, 0.0, 0.0))
+
+    def test_interval_contains_the_estimate_and_is_repeatable(self):
+        found = np.array([True] * 12)
+        located = np.array([True, False, True, True, False, True, True, True, False, True, True, True])
+        plates = np.ones(12, dtype=int)
+        groups = np.arange(12)
+        low, high = fe.group_interval(fe.box_f1_only, [found, located, plates], groups)
+        self.assertLessEqual(low, fe.box_f1_only(found, located, plates))
+        self.assertGreaterEqual(high, fe.box_f1_only(found, located, plates))
+        self.assertEqual((low, high), fe.group_interval(fe.box_f1_only, [found, located, plates], groups))
+
+    def test_change_is_zero_for_the_same_run_and_clear_for_a_big_gain(self):
+        names = [f"p{i}" for i in range(30)]
+        base = table_of(names, [False] * 30, ["car"] * 30)
+        final = table_of(names, [True] * 30, ["car"] * 30)
+        same = fe.box_f1_change(base, base)
+        self.assertEqual(same["change"], 0.0)
+        self.assertFalse(same["excludes_zero"])
+        gain = fe.box_f1_change(base, final)
+        self.assertEqual(gain["change"], 1.0)
+        self.assertTrue(gain["excludes_zero"])
+
+    def test_summary_has_the_box_columns(self):
+        names = [f"p{i}" for i in range(6)]
+        base = table_of(names, [True, False, False, False, False, False], ["car"] * 6)
+        final = table_of(names, [True, True, True, True, False, False], ["car"] * 6)
+        summary = fe.summary_table({fe.BASELINE: base, fe.FINAL: final}, "test device").set_index("method")
+        self.assertAlmostEqual(summary.loc[fe.FINAL, "box_precision"], 4 / 6, places=4)
+        self.assertAlmostEqual(summary.loc[fe.FINAL, "box_recall"], 4 / 6, places=4)
+        self.assertAlmostEqual(summary.loc[fe.FINAL, "box_f1"], 4 / 6, places=4)
+        self.assertLessEqual(summary.loc[fe.FINAL, "box_f1_ci_low"], summary.loc[fe.FINAL, "box_f1"])
 
 
 class WholeRun(unittest.TestCase):
@@ -172,6 +216,7 @@ class WholeRun(unittest.TestCase):
         self.assertEqual(float(summary.loc[fe.FINAL, "share_located"]), 1.0)
         self.assertEqual(float(summary.loc[fe.FINAL, "accuracy"]), 1.0)
         self.assertEqual(int(summary.loc[fe.FINAL, "plates"]), 2)
+        self.assertEqual(float(summary.loc[fe.FINAL, "box_f1"]), 1.0)
         settings = json.loads((out / "settings.json").read_text())
         self.assertEqual(settings["part"], "hold")
         self.assertIsNone(settings["frozen_commit"])

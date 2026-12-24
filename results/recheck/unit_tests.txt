@@ -55,6 +55,11 @@ test_length_matches_declared_length (test_features.FeatureTests.test_length_matc
 test_patch_has_fixed_size (test_features.FeatureTests.test_patch_has_fixed_size) ... ok
 test_plate_and_background_differ (test_features.FeatureTests.test_plate_and_background_differ) ... ok
 test_same_input_gives_same_vector (test_features.FeatureTests.test_same_input_gives_same_vector) ... ok
+test_change_is_zero_for_the_same_run_and_clear_for_a_big_gain (test_final_evaluation.BoxScores.test_change_is_zero_for_the_same_run_and_clear_for_a_big_gain) ... ok
+test_interval_contains_the_estimate_and_is_repeatable (test_final_evaluation.BoxScores.test_interval_contains_the_estimate_and_is_repeatable) ... ok
+test_no_hit_gives_zero (test_final_evaluation.BoxScores.test_no_hit_gives_zero) ... ok
+test_precision_recall_and_f1 (test_final_evaluation.BoxScores.test_precision_recall_and_f1) ... ok
+test_summary_has_the_box_columns (test_final_evaluation.BoxScores.test_summary_has_the_box_columns) ... ok
 test_a_clean_frozen_commit_passes (test_final_evaluation.Freeze.test_a_clean_frozen_commit_passes) ... ok
 test_changed_files_are_refused (test_final_evaluation.Freeze.test_changed_files_are_refused) ... ok
 test_missing_tag_is_refused (test_final_evaluation.Freeze.test_missing_tag_is_refused) ... ok
@@ -204,6 +209,6 @@ test_clahe_detector_sees_the_clahe_picture (test_working_size.WorkingPicture.tes
 test_longer_side_follows_the_working_size (test_working_size.WorkingPicture.test_longer_side_follows_the_working_size) ... ok
 
 ----------------------------------------------------------------------
-Ran 204 tests in 46.355s
+Ran 209 tests in 82.015s
 
 OK
