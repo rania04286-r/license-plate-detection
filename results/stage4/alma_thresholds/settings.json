@@ -1,0 +1,35 @@
+{
+  "experiment": "NMS IoU and score threshold sensitivity",
+  "method": "LBP cascades + box re-check v2",
+  "split": "val",
+  "val_half": "hold",
+  "expected_hold_images": 774,
+  "expected_hold_plates": 815,
+  "scale_factor": 1.2,
+  "candidate_min_neighbors": 1,
+  "work_side": 640,
+  "nms_iou_grid": [
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "score_threshold_grid": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.6641764044761658,
+    0.7,
+    0.8
+  ],
+  "reference": {
+    "nms_iou": 0.3,
+    "score_threshold": 0.6641764044761658
+  },
+  "match_iou": 0.5,
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 42,
+  "confidence_level": 0.95
+}
